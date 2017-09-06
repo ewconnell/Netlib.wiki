@@ -1,6 +1,6 @@
 Netlib is a machine-learning framework research project written almost entirely in Swift with a small amount of C code to interface with cuDNN, Cuda, and other legacy system libraries. 
 The project goals are:
-* Simplify the model development process so average engineers are able to successfully create and deploy models directly in their applications
+* Simplify the model development process so engineers are able to successfully create and deploy models directly in their applications
 * Discover methods to directly leverage standard application libraries and development tools (Cocoa, Xcode, etc.)
 * Make it possible to create reusable learned functions that can be stored in a database and later used “as is” or aggregated to form more complex models.
 * Develop a faster execution model to reduce training times and speed up hypothesis testing
