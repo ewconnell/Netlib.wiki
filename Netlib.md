@@ -1,3 +1,5 @@
+
+***
 # Table of Contents
 
 * [Installation](#installation)
@@ -9,6 +11,8 @@
   * [Creating Models](#creating-models)
     * [Containment and Connections](#containment-and-connections)
 
+
+***
 # Installation
 The following are the Linux setup instructions.
 
@@ -24,6 +28,8 @@ $ sudo apt-get install libblocksruntime0
 $ sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
 ```
 
+
+***
 # Overview
 Netlib is a machine-learning framework research project written almost entirely in Swift with a small amount of C code to interface with cuDNN, Cuda, and other legacy system libraries. 
 The project goals are:
@@ -37,6 +43,8 @@ The project goals are:
 ## Swiftness
 Netlib has been developed while the Swift language and tools have been evolving. Several design decisions have been made along the way that are not ideally Swifty in order to work around compiler crashes, lldb crashes, runtime library crashes, unimplemented Foundation features on Linux, and performance problems. Most problems have been related to generics, protocols, and protocol extensions. In most cases, implementing objects as Swift classes allowed a work around for problems.
 
+
+***
 # Initial Performance
 Netlib, Caffe2, and TensorFlow all use NVIDIA Cuda and cuDNN to schedule work on the GPU. Caffe2 and TensorFlow are not as efficient as they could be, and require a significant amount of CPU time to schedule work on the GPU. As GPU performance increases, a significant GPU utilization gap forms due to framework overhead on the CPU.
 
@@ -74,6 +82,8 @@ There is an inconsistency with training accuracy. I suspect it's related to vari
 | Caffe2     | 98.9%                   |
 | TensorFlow | 98.9%                   |
 
+
+***
 # Architecture
 ## Language Choice
 The Swift language was chosen for
@@ -94,6 +104,8 @@ At the moment, Core ML addresses many of these problems by splitting apart train
 
 Since Netlib is pure Swift, experimentation can be done using Swift playgrounds and apps can be built to leverage all of the iOS/MacOS libraries for visualization and custom UI. New insights and productivity can be achieved if first rate UI applications are built taking full advantage of app libraries. I don't believe Python can ever effectively be used in this way.
 
+
+***
 # Creating Models
 Netlib models can be created and trained entirely in Swift code or through an XML definition. A model is a declarative directed acyclic graphs, which can be arbitrarily nested and aggregated using URL references to other model definitions.
 
@@ -105,4 +117,6 @@ Below is an xml example of an MNIST classifier function. Element inputs are impl
 
 
 
-# Containment and Connections
+
+***
+## Containment and Connections
