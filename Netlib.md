@@ -20,6 +20,8 @@
   * [Data](#data)
     * [Data Types](#data-types)
     * [DataArray](#dataarray)
+    * [Shape](#shape)
+    * [DataView](#dataview)
 
 ***
 # Installation
@@ -495,3 +497,16 @@ Precompiled C++ templates should be faster, but the performance benchmark listed
 
 ## DataArray
 A _DataArray_ is a class object that represents a contiguous fixed size typed linear array. No data space is actually allocated until the first access is made.
+
+## Shape
+A data _Shape_ is a struct describing the arrangement and interpretation of a _DataArray_. Attributes such as:
+* extent – the N dimensional extent of the space
+* layout – the layout of memory channels (vector, matrix, nhwc, nchw, nchw_vector_c)
+* channelFormat - any, gray, grayAlpha, rgb, rgba. This can easily be extended to cover other types such as audio. The type “any” is used for data that has no formal structure.
+* strides – the strides for each extent. If not specified, it is assumed the data is packed row major and the strides are calculated for the caller
+* colMajor – used to specify if the data is arranged in column major format to simplify interchange. The default is row major.
+
+## DataView
+A _DataView_ is a struct that presents a shaped view of an associated _DataArray_, along with a variety of access functions. Creation of a _DataView_ will automatically create a _DataArray_ if one is not specified, and _DataView_ has methods to create sub views.
+
+Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multithreaded access. The caller manages synchronization between views.
