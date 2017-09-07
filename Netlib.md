@@ -16,6 +16,7 @@
       * [Accessors](#accessors)
     * [Remote Models](#remote-models)
     * [Model and Property Versioning](#model-and-property-versioning)
+  * [Compute Service](#compute-service)
 
 ***
 # Installation
@@ -444,6 +445,36 @@ do {
 }
 ```
 
-## Casually Connected Client
-A client application could use a web service to load and execute a long running model in the cloud. At launch time the client and server model version numbers are identical. As the server instance runs, properties are periodically updated to reflect progress, which causes the model version number to be incremented. At any point in the future, any number of client applications can query the server instance for property changes since the last time they were updated which is defined by their local model version number.
+### Casually Connected Client
+A client application could use a web service to load and execute a long running model in the cloud. At launch time the client and server model version numbers are identical. As the server instance runs, properties are periodically updated to reflect progress, which causes the server model version number to be incremented. At any point in the future, any number of client applications can query the server instance for property changes since the last time they were updated which is defined by their local model version number.
 
+***
+## Compute Service
+Netlib defines a compute service abstraction, which encapsulates functionality to allow run time selection of the compute service API (cpu, cuda, metal, etc.) and hardware device to simplify portability.
+### ComputePlatform
+The ComputePlatform class is used to select a compute service (cpu, cuda, metal, etc.), hardware device, and to specify a default device. The ComputePlatform class is also used to detect and load compute service plugins that are implemented in a separate bundle. 
+The Linux Foundation library doesn’t have loadable bundles yet.
+### ComputeService
+A compute service implements the ComputeService protocol and is used to enumerate available devices.
+### ComputeDevice
+A compute device implements the ComputeDevice protocol and is used to query device attributes, and create resources such as device arrays and streams.
+### DeviceStream
+A device stream is an abstraction for an asynchronous command queue that implements the DeviceStream protocol. It is used to schedule and synchronize computations. The protocol function implementations are service API specific and optimized.
+### DeviceArray
+A device array implements the DeviceArray protocol and is an abstraction for a contiguous array of bytes on a device. 
+### StreamEvent
+A stream event implements the StreamEvent protocol and is used to synchronize device streams.
+### Computable
+A computable represents a high level operation provided by a service API, which might involve a significant number of function calls to setup and execute. They are used to encapsulate function groups like those found in cuDNN. The CudaComputeService exposes computables for most of the cuDNN operations. Currently implemented computables:
+* Activation
+* Convolution
+* Dropout
+* FullyConnected
+* LrnCrossChannel
+* Pooling
+* Softmax
+
+### Compatibility Considerations
+The current design anticipated that the underlying parallel API would either be synchronous (CPU), or an asynchronous stream oriented API like Cuda, OpenCL, or Metal.
+CoreML relies on a blend of Metal and other libraries. I haven’t taken the time yet to consider how to best interact with CoreML.
+Currently the only compute service implementation I have done is the CudaComputeService.
