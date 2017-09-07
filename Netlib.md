@@ -164,6 +164,45 @@ let mnistClassifier = Function {
 Model elements have named inputs and outputs and are used to perform actions. Most elements are filters with a single _input_ and output _data_ connector. Source elements like _Database_ have no inputs, but define _data_ and _labels_ outputs.
 
 The _ModelElementContainer_ class is the base for the _Model_ and _Function_ classes. It is used for namespace organization, the _Defaults_ collection, and abstraction of inputs and outputs to aid in reusability. A _ModelElementContainer_ is conceptually used like any other element. During the setup process connection names are resolved and elements are directly connected as a flat computational graph.
+
+So the following resolve to the same flat graph
+```xml
+<Function>
+  <items>
+    <Function>
+      <items>
+        <Softmax labelsInput=".labelsInput"/>
+        <FullyConnected outputChannels="10"/>
+        <Activation/>
+        <FullyConnected outputChannels="500"/>
+      </items>
+    </Function>
+
+    <Function>
+      <items>
+        <Pooling/>
+        <Convolution filterSize="5" outputChannels="50"/>
+        <Pooling/>
+        <Convolution filterSize="5" outputChannels="20"/>
+      </items>
+    </Function>
+  </items>
+</Function>
+```
+```xml
+<Function>
+  <items>
+    <Softmax labelsInput=".labelsInput"/>
+    <FullyConnected outputChannels="10"/>
+    <Activation/>
+    <FullyConnected outputChannels="500"/>
+    <Pooling/>
+    <Convolution filterSize="5" outputChannels="50"/>
+    <Pooling/>
+    <Convolution filterSize="5" outputChannels="20"/>
+  </items>
+</Function>
+```
  
 ## Connections
 Connections between elements can be:
