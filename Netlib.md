@@ -5,6 +5,7 @@
 * [Performance](#initial-performance)
 * [Architecture](#architecture)
   * [Language Choice](#language-choice)
+    * [Swift vs Python](#swift-vs-python)
 
 # Installation
 1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
@@ -87,4 +88,4 @@ Caffe2 and TensorFlow rely on python to provide an environment for testing and e
 
 At the moment, Core ML addresses many of these problems by splitting apart training and deployment. This is a reasonable intermediate step until CoreML can offer it’s own training support. In the meantime, certain applications that could do online training locally will be precluded.
 
-Since Netlib is pure Swift, experimentation can be done using Swift playgrounds and apps be be built to leverage all of the iOS/MacOS libraries for visualization and custom UI. New insights and productivity can be achieved if first rate UI applications are built taking full advantage of app libraries. I don't believe Python can ever effectively be used in this way.
+Since Netlib is pure Swift, experimentation can be done using Swift playgrounds and apps can be built to leverage all of the iOS/MacOS libraries for visualization and custom UI. New insights and productivity can be achieved if first rate UI applications are built taking full advantage of app libraries. I don't believe Python can ever effectively be used in this way.
