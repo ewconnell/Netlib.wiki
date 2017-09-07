@@ -6,8 +6,12 @@
 * [Architecture](#architecture)
   * [Language Choice](#language-choice)
     * [Swift vs Python](#swift-vs-python)
+  * [Creating Models](#creating-models)
+    * [Containment and Connections](#containment-and-connections)
 
 # Installation
+The following are the Linux setup instructions.
+
 1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
 2) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
 3) Install SourceKit dependencies needed for debugging
@@ -89,3 +93,16 @@ Caffe2 and TensorFlow rely on python to provide an environment for testing and e
 At the moment, Core ML addresses many of these problems by splitting apart training and deployment. This is a reasonable intermediate step until CoreML can offer it’s own training support. In the meantime, certain applications that could do online training locally will be precluded.
 
 Since Netlib is pure Swift, experimentation can be done using Swift playgrounds and apps can be built to leverage all of the iOS/MacOS libraries for visualization and custom UI. New insights and productivity can be achieved if first rate UI applications are built taking full advantage of app libraries. I don't believe Python can ever effectively be used in this way.
+
+# Creating Models
+Netlib models can be created and trained entirely in Swift code or through an XML definition. A model is a declarative directed acyclic graphs, which can be arbitrarily nested and aggregated using URL references to other model definitions.
+
+## Reusability
+By allowing models to be defined through XML data, they can be created and run without any special tools. Additionally they can be stored in a database as separately trained reusable pieces and dynamically aggregated to form more complex models. A repository of reusable expertly designed functions (model fragments) could enable drag and drop creation of complex models.
+
+### Examples
+Below is an xml example of an MNIST classifier function. Element inputs are implied by collection order if not otherwise explicitly specified. See [Containment and Connections](#containment-and-connections) for more detail.
+
+
+
+# Containment and Connections
