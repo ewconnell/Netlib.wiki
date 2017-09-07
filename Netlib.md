@@ -115,8 +115,29 @@ By allowing models to be defined through XML data, they can be created and run w
 ### Examples
 Below is an xml example of an MNIST classifier function. Element inputs are implied by collection order if not otherwise explicitly specified. See [Containment and Connections](#containment-and-connections) for more detail.
 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Function>
+  <items>
+    <Softmax labelsInput=".labelsInput"/>
+    <FullyConnected outputChannels="10"/>
+    <Activation/>
+    <FullyConnected outputChannels="500"/>
+    <Pooling/>
+    <Convolution filterSize="5" outputChannels="50"/>
+    <Pooling/>
+    <Convolution filterSize="5" outputChannels="20"/>
+  </items>
+</Function>
+```
 
-
+To load and train a model from XML
+```swift
+let fileName = "samples/mnist/mnistClassifierSolver"
+guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else { exit(1) }
+let model = try Model(contentsOf: URL(fileURLWithPath: path), logLevel: .status)
+try model.train()
+```
 
 ***
 ## Containment and Connections
