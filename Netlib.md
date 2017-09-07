@@ -138,6 +138,25 @@ guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else { e
 let model = try Model(contentsOf: URL(fileURLWithPath: path), logLevel: .status)
 try model.train()
 ```
+The same function can also easily be defined in code.
+```swift
+import Foundation
+import Netlib
 
+let mnistClassifier = Function {
+  $0.name = "mnistClassifier"
+  $0.labelsInput = "trainingDb.labels"
+  $0.items.append([
+    Softmax { $0.labelsInput = ".labelsInput" },
+    FullyConnected { $0.outputChannels = 10 },
+    Activation(),
+    FullyConnected { $0.outputChannels = 500 },
+    Pooling(),
+    Convolution { $0.outputChannels = 50; $0.filterSize = [5] },
+    Pooling(),
+    Convolution { $0.outputChannels = 20; $0.filterSize = [5] },
+  ])
+}
+```
 ***
 ## Containment and Connections
