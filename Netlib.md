@@ -7,7 +7,6 @@
 * [Performance](#initial-performance)
 * [Architecture](#architecture)
   * [Language Choice](#language-choice)
-    * [Swift vs Python](#swift-vs-python)
   * [Creating Models](#creating-models)
     * [Containment and Connections](#containment-and-connections)
 
@@ -107,7 +106,7 @@ Since Netlib is pure Swift, experimentation can be done using Swift playgrounds 
 
 ***
 # Creating Models
-Netlib models can be created and trained entirely in Swift code or through an XML definition. A model is a declarative directed acyclic graphs, which can be arbitrarily nested and aggregated using URL references to other model definitions.
+Netlib models can be created and trained entirely in Swift code or through an XML definition. A model is a directed acyclic graph composed of computational elements. The _Model_ and _Function_ elements are containers that can be arbitrarily nested and aggregated using URL references.
 
 ## Reusability
 By allowing models to be defined through XML data, they can be created and run without any special tools. Additionally they can be stored in a database as separately trained reusable pieces and dynamically aggregated to form more complex models. A repository of reusable expertly designed functions (model fragments) could enable drag and drop creation of complex models.
@@ -135,6 +134,7 @@ To load and train a model from XML
 ```swift
 let fileName = "samples/mnist/mnistClassifierSolver"
 guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else { exit(1) }
+
 let model = try Model(contentsOf: URL(fileURLWithPath: path), logLevel: .status)
 try model.train()
 ```
@@ -158,5 +158,35 @@ let mnistClassifier = Function {
   ])
 }
 ```
+
+## Model Element
+Model elements have named inputs and outputs and are used to perform an action. Most elements are filters with an _input_ and an output _data_ connector. Some elements like _Database_ have no inputs and define _data_ and _labels_ outputs.
+ 
+Connections between elements can be:
+* Explicit - an input source is defined by _elementName.connectorName_. If the element name is omitted, then the element container is implied.
+```xml
+<Pooling input=”conv1.data”/>
+<Convolution name=”conv1” filterSize="5" outputChannels="20"/>
+```
+* Partially explicit - the input element is specified but the data connector is implied.
+```xml	
+<Pooling input=”conv1”/>
+<Convolution name=”conv1” filterSize="5" outputChannels="20"/>
+```
+* Implied – if the input is not specified then the output of the next element is the implied source.
+```xml	
+<Pooling/>
+<Convolution filterSize="5" outputChannels="20"/>
+```
+* Deferred – elements can connect to container connectors, which won’t be resolved until setup time. This allows a function to be reused. The _Softmax_ labelsInput is connected to the _Function_ (container) _labelsInput_ connector. 
+```xml
+<Function>
+  <items>
+    <Softmax labelsInput=".labelsInput"/>
+    <FullyConnected outputChannels="10"/>
+  </items>
+</Function>
+```
+
 ***
 ## Containment and Connections
