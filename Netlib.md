@@ -17,6 +17,9 @@
     * [Remote Models](#remote-models)
     * [Model and Property Versioning](#model-and-property-versioning)
   * [Compute Service](#compute-service)
+  * [Data](#data)
+    * [Data Types](#data-types)
+    * [DataArray](#dataarray)
 
 ***
 # Installation
@@ -452,20 +455,20 @@ A client application could use a web service to load and execute a long running 
 ## Compute Service
 Netlib defines a compute service abstraction, which encapsulates functionality to allow run time selection of the compute service API (cpu, cuda, metal, etc.) and hardware device to simplify portability.
 ### ComputePlatform
-The ComputePlatform class is used to select a compute service (cpu, cuda, metal, etc.), hardware device, and to specify a default device. The ComputePlatform class is also used to detect and load compute service plugins that are implemented in a separate bundle. 
+The _ComputePlatform_ class is used to select a compute service (cpu, cuda, metal, etc.), hardware device, and to specify a default device. The _ComputePlatform_ class is also used to detect and load compute service plugins that are implemented in a separate bundle. 
 The Linux Foundation library doesn’t have loadable bundles yet.
 ### ComputeService
-A compute service implements the ComputeService protocol and is used to enumerate available devices.
+A compute service implements the _ComputeService_ protocol and is used to enumerate available devices.
 ### ComputeDevice
-A compute device implements the ComputeDevice protocol and is used to query device attributes, and create resources such as device arrays and streams.
+A compute device implements the _ComputeDevice_ protocol and is used to query device attributes, and create resources such as device arrays and streams.
 ### DeviceStream
-A device stream is an abstraction for an asynchronous command queue that implements the DeviceStream protocol. It is used to schedule and synchronize computations. The protocol function implementations are service API specific and optimized.
+A device stream is an abstraction for an asynchronous command queue that implements the _DeviceStream_ protocol. It is used to schedule and synchronize computations. The protocol function implementations are service API specific and optimized.
 ### DeviceArray
-A device array implements the DeviceArray protocol and is an abstraction for a contiguous array of bytes on a device. 
+A device array implements the _DeviceArray_ protocol and is an abstraction for a contiguous array of bytes on a device. 
 ### StreamEvent
-A stream event implements the StreamEvent protocol and is used to synchronize device streams.
+A stream event implements the _StreamEvent_ protocol and is used to synchronize device streams.
 ### Computable
-A computable represents a high level operation provided by a service API, which might involve a significant number of function calls to setup and execute. They are used to encapsulate function groups like those found in cuDNN. The CudaComputeService exposes computables for most of the cuDNN operations. Currently implemented computables:
+A computable represents a high level operation provided by a service API, which might involve a significant number of function calls to setup and execute. They are used to encapsulate function groups like those found in cuDNN. The _CudaComputeService_ exposes computables for most of the cuDNN operations. Currently implemented computables:
 * Activation
 * Convolution
 * Dropout
@@ -477,4 +480,18 @@ A computable represents a high level operation provided by a service API, which 
 ### Compatibility Considerations
 The current design anticipated that the underlying parallel API would either be synchronous (CPU), or an asynchronous stream oriented API like Cuda, OpenCL, or Metal.
 CoreML relies on a blend of Metal and other libraries. I haven’t taken the time yet to consider how to best interact with CoreML.
-Currently the only compute service implementation I have done is the CudaComputeService.
+Currently the only compute service implemented is _CudaComputeService_.
+
+***
+# Data
+Netlib has a simple and flexible model for creating and accessing data arrays. 
+
+## Data Types
+Frameworks based on C++ use templates to statically compile a pipeline of functions for specific sample data types such as Float or Double. As the number of data types increase, it can lead to code bloat.
+
+Netlib uses dynamic typing for all data arrays. All elements (e.g. _Convolution_, _FullyConnected_, etc.) are configured during the setup phase with the types needed to process the data type of their inputs. Once setup, the configuration of the computational graph remains constant. If properties are changed, then setup will be run again to reconfigure the graph appropriately.
+
+Precompiled C++ templates should be faster, but the performance benchmark listed earlier makes it clear that using dynamic data types do not create significant overhead.
+
+## DataArray
+A _DataArray_ is a class object that represents a contiguous fixed size typed linear array. No data space is actually allocated until the first access is made.
