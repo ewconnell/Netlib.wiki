@@ -498,6 +498,8 @@ Precompiled C++ templates should be faster, but the performance benchmark listed
 ## DataArray
 A _DataArray_ is a class object that represents a contiguous fixed size typed linear array. No data space is actually allocated until the first access is made.
 
+![DataArray Diagram](https://github.com/ewconnell/Netlib/blob/master/DataArrayDiagram.png)
+
 ## Shape
 A data _Shape_ is a struct describing the arrangement and interpretation of a _DataArray_. Attributes such as:
 * extent – the N dimensional extent of the space
