@@ -22,6 +22,8 @@
     * [DataArray](#dataarray)
     * [Shape](#shape)
     * [DataView](#dataview)
+    * [Data Access](#data-access)
+      * [Discrete Memory Replication](#discrete-memory-replication)
 
 ***
 # Installation
@@ -512,3 +514,24 @@ A data _Shape_ is a struct describing the arrangement and interpretation of a _D
 A _DataView_ is a struct that presents a shaped view of an associated _DataArray_, along with a variety of access functions. Creation of a _DataView_ will automatically create a _DataArray_ if one is not specified, and _DataView_ has methods to create sub views.
 
 Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multithreaded access. The caller manages synchronization between views.
+
+## Data Access
+There are a variety of convenience methods on the _DataView_ to obtain a pointer to the associated data. There are explicitly typed functions and generics, such as:
+```swift
+public func roReal32F() throws -> UnsafeBufferPointer<Float>
+public func ro<T: AnyNumber>(type: T.Type) throws -> UnsafeBufferPointer<T>
+```
+and some return a raw pointer to simplify access to C accelerator APIs such as Cuda.
+```swift
+public mutating func rw(using stream: DeviceStream) throws -> UnsafeMutableRawPointer
+```
+
+A _DeviceStream_ is an abstraction for an asynchronous instruction queue. Optionally a device stream can be specified to make the data available on the associated device. If no stream is specified, the host is assumed.
+
+## Discrete Memory Replication
+When using a device that supports unified memory access (UMA), there is only one shared version of a data array. However in the case of non-UMA devices, data must be copied between host and devices in a synchronized manner.
+When a pointer is taken, the DataArray object automatically allocates a DeviceArray as needed on the device associated with the DeviceStream.
+
+The DataArray maintains a replication list of DeviceArray objects and version numbers for each. When a read-write pointer is taken, that device array becomes the new master. When any pointer is taken, if the required device array’s version does not match the master, data is automatically copied and the version is updated to the master version.
+
+If multiple accesses in a row are made on the same device, no copying is required. Since memory is not allocated until the first access, data is only allocated where it is used. So temporary GPU device arrays will not cause any memory to be allocated on the host.
