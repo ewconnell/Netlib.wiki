@@ -4,7 +4,8 @@ Image and video applications have large feature vectors, but I believe there are
 
 A new driver model will be crucial for the future, because too much time is wastefully being spent repeatedly encoding the same instructions per inference/training iteration. Apple's Metal driver model appears to be a display list type of approach, where the app encodes instructions once and then repeatedly executes them as a batch operation. This will have a tremendous efficiency impact and hopefully will be supported by NVIDIA in the near future.
 
-Below is a performance comparison for MNIST training, with Netlib showing a 4X performance advantage.  
+Below is a performance comparison for MNIST training, with Netlib showing a 4X performance advantage. Networking was turned off during the test to avoid random system overhead.
+
 Test system:
 * Ubuntu 16.04
 * Xeon 3.4ghz 6 core
@@ -15,5 +16,20 @@ Test system:
 All three test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. 
 SGD settings varied, but didn’t seem to have any impact on execution times.
 
+|            | Peak GPU utilization | Mean training time |
+| ---------- |:--------------------:| :-----------------:|
+| Caffe2     | 45%                  |           31.3 sec |
+| TensorFlow | 68%                  |           31.2 sec |
+| Netlib     | 92%                  |            7.5 sec |
 
-It’s interesting to note that TensorFlow has a higher utilization than Caffe2 but also takes the most time of the three. This seems to imply it schedules work faster than Caffe2, but also requires the GPU to do more work for the same result.
+It’s interesting to note that TensorFlow has a higher GPU utilization than Caffe2 but requires the same amount of time, which seems to imply it uses the GPU less efficiently.
+
+### Result Accuracy
+There is an inconsistency with training accuracy. I suspect it's related to variations in the SGD update method and needs to be investigated further.
+
+|            | validation set accuracy |
+| ---------- |:-----------------------:|
+| Caffe1     | 94.8%                   |
+| Netlib     | 96.5%                   |
+| Caffe2     | 98.9%                   |
+| TensorFlow | 98.9%                   |
