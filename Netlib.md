@@ -10,7 +10,12 @@
   * [Creating Models](#creating-models)
     * [Model Elements](#model-elements)
     * [Connections](#connections)
-
+    * [Templates](#templates)
+    * [Events](#events)
+    * [Properties](#properties)
+      * [Accessors](#accessors)
+    * [Remote Models](#remote-models)
+    * [Model and Property Versioning](#model-and-property-versioning)
 
 ***
 # Installation
@@ -292,7 +297,7 @@ Templates may be defined in a container’s templates collection, in the items c
 
 During the setup phase, all templates names are resolved, and object instances are created and initialized by copying the properties of the source template object. Only properties that are not explicitly set on the template reference will be copied from the source. Templates may also be chained.
 
-In the following example the above function is incorporated into a larger model that contains a Solver, default properties, and Databases for training. The templateUri property on the vgg16Classifier function is used to specify the external template definition.
+In the following example the above function is incorporated into a larger model that contains a _Solver_, default properties, and Databases for training. The _templateUri_ property on the vgg16Classifier function is used to specify the external template definition.
 <?xml version="1.0" encoding="utf-8"?>
 <Solver labels="vgg16Classifier.labels" batchSize="128" testInterval="100">
   <defaults>
@@ -332,4 +337,113 @@ The _Test_ function also demonstrates declaring a _Function_ as a template of an
 <Function template="vgg16Classifier" labelsInput="validationDb.labels"/>
 ```
 This is a template instance chaining to the template instance of the external classifier function.
+
+***
+## Events
+The _Event<T>_ generic can be used to accept subscribers and notify them when an event occurs. Currently the _AnyProperty_ protocol defines the _changed_ event. The _Event_ generic allows the developer to easily define and use new events wherever needed. 
+
+***
+## Properties
+Models are directed acyclic graphs of computational elements. Each element optionally defines a set of properties for configuration and possibly to reflect current state.
+
+At the time Swift Key/Value coding was not part of the language, so I had to create my own dynamic property model. 
+A Properties object implements a dictionary of typed property objects implementing the AnyProperty protocol, which maintain version, provide string conversion, and expose the changed event.
+This is the definition for the _Activation_ element properties.
+```swift
+public final class Activation : ComputableFilterBase, ActivationProperties, InitHelper {
+  //----------------------------------------------------------------------------
+  // properties
+  public var mode = ActivationMode.relu         { didSet{onSet("mode")} }
+  public var nan = NanPropagation.propagate	{ didSet{onSet("nan")} }
+  public var reluCeiling = 0.0	                { didSet{onSet("reluCeiling")} }
+
+  //----------------------------------------------------------------------------
+  // addAccessors
+  public override func addAccessors() {
+    super.addAccessors()
+    addAccessor(name: "mode",
+                get: { [unowned self] in self.mode },
+                set: { [unowned self] in self.mode = $0 })
+    addAccessor(name: "nan",
+                get: { [unowned self] in self.nan },
+                set: { [unowned self] in self.nan = $0 })
+    addAccessor(name: "reluCeiling",
+                get: { [unowned self] in self.reluCeiling },
+                set: { [unowned self] in self.reluCeiling = $0 })
+  }
+}
+```
+
+Properties are defined as normal Swift properties. Getting the value of a property incurs zero overhead cost. Setting the value of a property calls the _onSet_ function, which performs a single dictionary lookup and increments the model and property’s version number. Setting properties has very low overhead and typically only done during model loading and configuration.
+
+**Note**: at some point _onSet_ should not need to specify the property name as a string. The compiler #function macro can be incorporated into the function signature as a default value. It is not done now, because use of #function causes a memory leak in the Swift libraries somewhere. A bug has been filed.
+
+### Accessors
+An accessor must be defined for each property to enable automated XML and JSON serialization. Adding the accessor, adds an entry in the object’s property dictionary. This establishes a namespace hierarchy, and exposes a dynamic property model to interface with UI elements directly.
+At the time Swift Mirror APIs only allowed getting but not setting of properties, so it wasn’t a viable option. I believe Swift 4.0 is adding KV coding back in, but I haven’t investigated yet whether it is viable.
+
+***
+## Remote Models
+I was interested in exploring the concept of loading or creating a model on one device and transparently running it remotely keeping the instance synchronized. 
+
+Heavy-duty training is primarily performed on Linux servers with multiple GPUs. Linux doesn’t support all of the rich Cocoa UI frameworks; so developing sophisticated UI for AI research isn’t really an option. Today, most model visualization is done via python popup graphs, which tend to be simplistic and not as insightful as they could be.
+
+I wanted to explore the idea of writing an iPad or MacOS app for the data professional, which can load and run a model locally or remotely in the cloud depending on load requirements. Sophisticated “easy to use” apps can be created to enable a much wider audience for developing and deploying ML models.
+
+Another scenario might involve the Apple Watch or IoT devices running apps that appear local, but run in the cloud or on another more powerful device.
+
+***
+## Model and Property Versioning
+Model and property versioning are required to enable multiple synchronized instances of a model, which may be distributed and casually connected.
+
+Whenever a property is set, the _onSet_ helper is called which increments the model’s version number and stamps the property with that version.
+The _Model_ class implements the _JsonConvertible_ protocol, which provides methods for incremental serialization and updates. When serializing, the caller specifies that they want all changes after a specified model version.
+```swift
+func asJson(after modelVersion: Int, include: SelectAnyOptions,
+            options: JSONSerialization.WritingOptions) throws -> String
+```
+To apply incremental changes to a model, the update from string or stream functions can be used.
+```swift
+func update(fromJson string: String) throws
+func update(fromJson stream: InputStream) throws
+```
+
+### Multiple master example
+The following is a simple example of how two model instances can be synchronized using incremental property updates. 
+Additional logic would be needed to properly manage conflict resolution in a multi user shared model scenario.
+```swift
+import Foundation
+import Netlib
+
+do {
+  // create master version
+  let master = Model {
+    $0.name = "my_model"
+    $0.items.append([
+      Function { $0.items.append([Pooling()]) },
+      Convolution {
+        $0.bias.uri = Uri(string: "bias.dat")
+        $0.bias.uriDataExtent = [1, 1, 800, 500]
+      }
+    ])
+  }
+	
+  let client = Model()
+  let jsonMaster = try master.asJson(after: client.version)
+  try client.update(fromJson: jsonMaster)
+	
+  var jsonClient = try client.asJson(options: .prettyPrinted)
+  print(jsonClient)
+	
+  client.items.append(Convolution())
+  jsonClient = try client.asJson(after: master.version)
+  try master.update(fromJson: jsonClient)
+
+} catch {
+  print(String(describing: error))
+}
+```
+
+## Casually Connected Client
+A client application could use a web service to load and execute a long running model in the cloud. At launch time the client and server model version numbers are identical. As the server instance runs, properties are periodically updated to reflect progress, which causes the model version number to be incremented. At any point in the future, any number of client applications can query the server instance for property changes since the last time they were updated which is defined by their local model version number.
 
