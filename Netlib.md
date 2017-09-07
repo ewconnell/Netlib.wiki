@@ -160,6 +160,7 @@ let mnistClassifier = Function {
 }
 ```
 
+***
 ## Model Elements
 Model elements have named inputs and outputs and are used to perform actions. Most elements are filters with a single _input_ and output _data_ connector. Source elements like _Database_ have no inputs, but define _data_ and _labels_ outputs.
 
@@ -203,7 +204,6 @@ So the following resolve to the same flat graph
   </items>
 </Function>
 ```
- 
 ## Connections
 Connections between elements can be:
 * Explicit - an input source is defined by _elementName.connectorName_. If the element name is omitted, then the element container is implied.
@@ -230,3 +230,106 @@ Connections between elements can be:
   </items>
 </Function>
 ```
+Elements are evaluated as a whole for forward and backward passes in order of dependency. Each forward pass has a unique ID associated with the request to protect against multiple evaluation of the same element.
+
+When an element is evaluated, all inputs are assured to be available and all outputs must be produced.
+
+Parallel execution of independent branches is possible, but so far there hasn’t been a performance advantage due to thread scheduling overhead. _DispatchQueue.concurrentPerform_ has disappointing performance.
+
+***
+## Templates
+Complex models are frequently pipelines of repeated clusters or elements, perhaps with slightly varied properties, so their representation can be greatly simplified through the use of templates. The Caffe prototxt for VGG16 net is about 500 lines, which obscures any clear appearance of the model’s architecture. The following Netlib VGG16 net xml example shows a compact easy to understand model definition in about 45 lines. It is extremely easy to rearrange and modify parameters.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Function name="vgg16">
+  <templates>
+    <Function name="layer_12">
+      <items>
+	<Pooling/>
+	<Convolution/>
+	<Convolution/>
+      </items>
+    </Function>
+
+    <Function name="layer_345">
+      <items>
+	<Pooling/>
+	<Convolution/>
+	<Convolution/>
+	<Convolution/>
+      </items>
+    </Function>
+
+    <Function name="layer_67">
+      <items>
+	<Dropout/>
+	<Activation/>
+	<FullyConnected outputChannels="4096"/>
+      </items>
+    </Function>
+  </templates>
+
+  <items>
+    <Function defaultValues="Convolution.pad: 1, Convolution.activationMode: relu">
+      <items>
+	<Softmax labelsInput=".labelsInput"/>
+	<FullyConnected outputChannels="1000"/>
+	<Function template="layer_67"/>
+	<Function template="layer_67"/>
+	<Function template="layer_345" defaultValues=".outputChannels: 512"/>
+	<Function template="layer_345" defaultValues=".outputChannels: 512"/>
+	<Function template="layer_345" defaultValues=".outputChannels: 256"/>
+	<Function template="layer_12"  defaultValues=".outputChannels: 128"/>
+	<Function template="layer_12"  defaultValues=".outputChannels: 64"/>
+      </items>
+    </Function>
+  </items>
+</Function>
+```
+A _Function_ element is used to contain a collection of child computational elements. It can also be used as a template to create multiple instances of a function.
+
+Templates may be defined in a container’s templates collection, in the items collection, or externally through a URL. Templates can greatly simplify model understanding and design through this compact representation.
+
+During the setup phase, all templates names are resolved, and object instances are created and initialized by copying the properties of the source template object. Only properties that are not explicitly set on the template reference will be copied from the source. Templates may also be chained.
+
+In the following example the above function is incorporated into a larger model that contains a Solver, default properties, and Databases for training. The templateUri property on the vgg16Classifier function is used to specify the external template definition.
+<?xml version="1.0" encoding="utf-8"?>
+<Solver labels="vgg16Classifier.labels" batchSize="128" testInterval="100">
+  <defaults>
+    <Default property="Database.dataType" value="real16F"/>
+    <Default property=".cacheDir" value="~/Documents/data/cache/tinyImageNet/"/>
+    <Default property=".dataDir" value="~/Documents/data/tinyImageNet/"/>
+    <Default property=".weights.fillMethod" value="xavier"/>
+    <Default property="ImageCodec.format"   
+             object="{ImageFormat encoding='jpeg' channelFormat='rgb'/}"/>
+  </defaults>
+
+  <items>
+    <Function name="vgg16Classifier" templateUri="{Uri string='vgg16.xml'/}"
+              labelsInput="trainingDb.labels"/>
+    <Database name="trainingDb" connection="trainingDb"
+              source="{TinyImageNet dataSet='training'/}"/>
+  </items>
+
+  <tests>
+    <Test>
+      <items>
+	<Function name="validationTest">
+          <items>
+            <Accuracy labelsInput="validationDb.labels"/>
+            <Function template="vgg16Classifier" labelsInput="validationDb.labels"/>
+            <Database name="validationDb" connection="validationDb"
+                      source="{TinyImageNet dataSet='validation'/}"/>
+	  </items>
+	</Function>
+      </items>
+    </Test>
+  </tests>
+</Solver>
+
+The _Test_ function also demonstrates declaring a _Function_ as a template of another function, which is an item higher up in the namespace tree.
+```xml
+<Function template="vgg16Classifier" labelsInput="validationDb.labels"/>
+```
+This is a template instance chaining to the template instance of the external classifier function.
+
