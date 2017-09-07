@@ -8,7 +8,8 @@
 * [Architecture](#architecture)
   * [Language Choice](#language-choice)
   * [Creating Models](#creating-models)
-    * [Containment and Connections](#containment-and-connections)
+    * [Model Elements](#model-elements)
+    * [Connections](#connections)
 
 
 ***
@@ -159,9 +160,12 @@ let mnistClassifier = Function {
 }
 ```
 
-## Model Element
-Model elements have named inputs and outputs and are used to perform an action. Most elements are filters with an _input_ and an output _data_ connector. Some elements like _Database_ have no inputs and define _data_ and _labels_ outputs.
+## Model Elements
+Model elements have named inputs and outputs and are used to perform actions. Most elements are filters with a single _input_ and output _data_ connector. Source elements like _Database_ have no inputs, but define _data_ and _labels_ outputs.
+
+The _ModelElementContainer_ class is the base for the _Model_ and _Function_ classes. It is used for namespace organization, the _Defaults_ collection, and abstraction of inputs and outputs to aid in reusability. A _ModelElementContainer_ is conceptually used like any other element. During the setup process connection names are resolved and elements are directly connected as a flat computational graph.
  
+## Connections
 Connections between elements can be:
 * Explicit - an input source is defined by _elementName.connectorName_. If the element name is omitted, then the element container is implied.
 ```xml
@@ -187,6 +191,3 @@ Connections between elements can be:
   </items>
 </Function>
 ```
-
-***
-## Containment and Connections
