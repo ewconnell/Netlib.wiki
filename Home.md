@@ -4,6 +4,19 @@
 * [Overview](#overview)
 * [Performance](#initial-performance)
 
+# Installation
+1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
+2) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
+3) Install SourceKit dependencies needed for debugging
+```sh
+$ sudo apt-get update
+$ sudo apt-get install libblocksruntime0
+```
+4) Install Netlib dependencies
+```sh
+$ sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
+```
+
 # Overview
 Netlib is a machine-learning framework research project written almost entirely in Swift with a small amount of C code to interface with cuDNN, Cuda, and other legacy system libraries. 
 The project goals are:
@@ -16,16 +29,6 @@ The project goals are:
 
 ## Swiftness
 Netlib has been developed while the Swift language and tools have been evolving. Several design decisions have been made along the way that are not ideally Swifty in order to work around compiler crashes, lldb crashes, runtime library crashes, unimplemented Foundation features on Linux, and performance problems. Most problems have been related to generics, protocols, and protocol extensions. In most cases, implementing objects as Swift classes allowed a work around for problems.
-
-# Installation
-1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
-2) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
-3) Install SourceKit dependencies needed for debugging
-```sh
-$ sudo apt-get update
-$ sudo apt-get install libblocksruntime0
-```
-4) 
 
 # Initial Performance
 Netlib, Caffe2, and TensorFlow all use NVIDIA Cuda and cuDNN to schedule work on the GPU. Caffe2 and TensorFlow are not as efficient as they could be, and require a significant amount of CPU time to schedule work on the GPU. As GPU performance increases, a significant GPU utilization gap forms due to framework overhead on the CPU.
