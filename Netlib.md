@@ -684,7 +684,7 @@ let model = Model {
   $0.log.categories = [.dataCopy, .dataMutation]
 }
 ```
-The output would look similar to
+The output contains detailed information such as object tracking id, source and destination device/stream ids, and the number of bytes being copied.
 ```sh
 status    :   default device: TITAN Xp   id: cuda.0
 status    :   ******************************************************************
