@@ -580,7 +580,7 @@ channel [0] -------------------
 [2]  0.319765 0.532537 0.697510
 [3]  0.497443 0.396686 0.654059
 ```
-Example output for an MNIST item, the number 3
+Example output for an MNIST item, the number 3. Setting the _highlightThreshold_ parameter to 0, will make all of the 1's show up blue in the debugger output to make it much easier to see. Markdown doesn't support color text here.
 ```sh
 DataView extent [64, 1, 28, 28]
    item [0] ======================================
