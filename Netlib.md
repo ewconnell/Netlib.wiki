@@ -20,7 +20,7 @@
   * [Data](#data)
     * [Data Types](#data-types)
     * [DataArray](#dataarray)
-    * [Shape](#shape)
+    * [Data Shape](#data-shape)
     * [DataView](#dataview)
     * [Data Access](#data-access)
       * [Discrete Memory Replication](#discrete-memory-replication)
@@ -491,13 +491,19 @@ Currently the only compute service implemented is _CudaComputeService_.
 
 ***
 # Data
-Netlib has a simple and flexible model for creating and accessing data arrays. 
+Netlib has a flexible model for creating and accessing data arrays. 
 
 ## Data Types
-Frameworks based on C++ use templates to statically compile a pipeline of functions for specific sample data types such as Float or Double. As the number of data types increase, it can lead to code bloat.
+Frameworks based on C++ use templates to statically compile a pipeline of functions for specific sample data types such as Float or Double. As the number of data types increase, it can lead to template code bloat.
 
 Netlib uses dynamic typing for all data arrays. All elements (e.g. _Convolution_, _FullyConnected_, etc.) are configured during the setup phase with the types needed to process the data type of their inputs. Once setup, the configuration of the computational graph remains constant. If properties are changed, then setup will be run again to reconfigure the graph appropriately.
 
+The currently defined data types are
+```swift
+public enum DataType : Int, AnyConvertible, BinarySerializable {
+  case real8U, real16U, real16I, real32I, real16F, real32F, real64F
+}
+```
 Precompiled C++ templates should be faster, but the performance benchmark listed earlier makes it clear that using dynamic data types do not create significant overhead.
 
 ## DataArray
@@ -505,8 +511,9 @@ A _DataArray_ is a class object that represents a contiguous fixed size typed li
 
 ![DataArray Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DataArrayDiagram.png)
 
-## Shape
-A data _Shape_ is a struct describing the arrangement and interpretation of a _DataArray_. Attributes such as:
+## Data Shape
+A data _Shape_ is a struct describing the arrangement and interpretation of a _DataArray_.  
+It's attributes are:
 * **extent** – the N dimensional extent of the space
 * **layout** – the layout of memory channels (vector, matrix, nhwc, nchw, nchw_vector_c)
 * **channelFormat** - any, gray, grayAlpha, rgb, rgba. This can easily be extended to cover other types such as audio. The type “any” is used for data that has no formal structure.
