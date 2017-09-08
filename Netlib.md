@@ -616,7 +616,7 @@ channel [0] -------------------
 ```
 
 ## Data Access
-There are a variety of convenience methods on the _DataView_ to obtain a pointer to the associated data. There are explicitly typed functions and generics, such as:
+There are a variety of convenience methods on the _DataView_ to obtain access to the associated data. There are explicitly typed functions and generics, such as:
 ```swift
 public func roReal32F() throws -> UnsafeBufferPointer<Float>
 public func ro<T: AnyNumber>(type: T.Type) throws -> UnsafeBufferPointer<T>
