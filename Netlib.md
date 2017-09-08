@@ -21,6 +21,7 @@
   * [DataArray](#dataarray)
   * [Data Shape](#data-shape)
   * [DataView](#dataview)
+    * [Examining Data Values](#examining-data-values)
   * [Data Access](#data-access)
     * [Discrete Memory Replication](#discrete-memory-replication)
 
@@ -543,6 +544,77 @@ A _DataView_ is a struct that presents a shaped view of an associated _DataArray
 
 Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multithreaded access. The caller manages synchronization between views.
 
+### Examining Data Values
+The DataView object has a format function, which can be used to print the contents of a DataArray.
+```swift
+public func format(columnWidth: Int? = nil,
+                   precision: Int? = nil,
+                   maxItems: Int = Int.max,
+                   maxCols: Int = 10,
+                   highlightThreshold: Float) -> String 
+```
+To print the first 3 items
+```swift
+var data = DataView(extent: [5, 1, 4, 3])
+try cpuFillUniform(data: &data, range: 0...1)
+// print 2
+print(data.format(maxItems: 2))
+
+// print all
+print(data.format())
+```
+Example output for the first 2 items
+```sh
+DataView extent [5, 1, 4, 3]
+   item [0] ======================================
+channel [0] -------------------
+[0]  0.449824 0.199999 0.927697
+[1]  0.623079 0.795340 0.570338
+[2]  0.913603 0.702925 0.454706
+[3]  0.311121 0.693442 0.554390
+
+   item [1] ======================================
+channel [0] -------------------
+[0]  0.461374 0.064473 0.186158
+[1]  0.690513 0.996623 0.811923
+[2]  0.319765 0.532537 0.697510
+[3]  0.497443 0.396686 0.654059
+```
+Example output for an MNIST item, the number 3
+```sh
+DataView extent [64, 1, 28, 28]
+   item [0] ======================================
+channel [0] -------------------
+ [0]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ [1]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ [2]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ [3]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ [4]  0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0
+ [5]  0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0
+ [6]  0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0
+ [7]  0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0
+ [8]  0 0 0 0 0 0 0 0 0 1 1 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0
+ [9]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 0 0 0 0 0 0
+[10]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0
+[11]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0
+[12]  0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0
+[13]  0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0
+[14]  0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0
+[15]  0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 0 1 1 1 1 0 0 0 0 0
+[16]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 1 1 1 1 0 0 0 0 0
+[17]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0
+[18]  0 0 0 0 1 1 1 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 0 0 0 0 0
+[19]  0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0
+[20]  0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0
+[21]  0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0
+[22]  0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0
+[23]  0 0 0 0 0 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[24]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[25]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[26]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[27]  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+```
+
 ## Data Access
 There are a variety of convenience methods on the _DataView_ to obtain a pointer to the associated data. There are explicitly typed functions and generics, such as:
 ```swift
@@ -566,47 +638,3 @@ The _DataArray_ maintains a replication list of _DeviceArray_ objects and versio
 No copying is required if multiple accesses in a row are made to the same DeviceArray on the same stream device. Since memory is not allocated until the first access, data is only allocated where it is used. So temporary GPU device arrays will not cause any memory to be shadowed on the host or other devices.
 
 GPUs with paging hardware can be considered a UMA device, however so far performance tests have indicated that it is still faster to manage the memory through explicit asynchronous copy operations.
-
-## Data Viewing
-The DataView object has a format function, which can be used to print the contents of a DataArray.
-```swift
-public func format(columnWidth: Int? = nil,
-                   precision: Int? = nil,
-                   maxItems: Int = Int.max,
-                   maxCols: Int = 10,
-                   highlightThreshold: Float) -> String 
-```
-To print the first 3 items
-```swift
-var data = DataView(extent: [5, 1, 4, 3])
-try cpuFillUniform(data: &data, range: 0...1)
-// print 3
-print(data.format(maxItems: 3))
-
-// print all
-print(data.format())
-```
-Example output
-```sh
-DataView extent [5, 1, 4, 3]
-   item [0] ======================================
-channel [0] -------------------
-[0]  0.449824 0.199999 0.927697
-[1]  0.623079 0.795340 0.570338
-[2]  0.913603 0.702925 0.454706
-[3]  0.311121 0.693442 0.554390
-
-   item [1] ======================================
-channel [0] -------------------
-[0]  0.461374 0.064473 0.186158
-[1]  0.690513 0.996623 0.811923
-[2]  0.319765 0.532537 0.697510
-[3]  0.497443 0.396686 0.654059
-
-   item [2] ======================================
-channel [0] -------------------
-[0]  0.811735 0.930140 0.759624
-[1]  0.163241 0.144008 0.199102
-[2]  0.916447 0.670987 0.737126
-[3]  0.561948 0.596228 0.493012
-```
