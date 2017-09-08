@@ -539,10 +539,32 @@ public mutating func rw(using stream: DeviceStream) throws -> UnsafeMutableRawPo
 A _DeviceStream_ is an abstraction for an asynchronous instruction queue. Optionally a device stream can be specified to make the data available on the associated device. If no stream is specified, the host is assumed.
 
 ## Discrete Memory Replication
-Unified memory access (UMA) devices maintain a single shared version of a data array. However when using discrete memory devices, data must be copied between devices in a synchronized manner.
+When using Unified memory access (UMA) devices, the _DataArray_ class maintains a single shared version of a _DeviceArray_. However when using discrete memory devices, data must be copied between devices to have a coherent view of the data.
 
 When the caller takes a pointer, the _DataArray_ object automatically allocates a _DeviceArray_ if needed on the device associated with the specified _DeviceStream_.
 
 The _DataArray_ maintains a replication list of _DeviceArray_ objects and version numbers for each. When a read-write pointer is taken, that device array becomes the new master. When any pointer is taken, if the target device array’s version does not match the master version, data is automatically copied so the target and master are synchronized.
 
 No copying is required if multiple accesses in a row are made to the same DeviceArray on the same stream device. Since memory is not allocated until the first access, data is only allocated where it is used. So temporary GPU device arrays will not cause any memory to be shadowed on the host or other devices.
+
+GPUs with paging hardware can be considered a UMA device, however so far performance tests have indicated that it is still faster to manage the memory through explicit asynchronous copy operations.
+
+## Data Viewing
+The DataView object has a format function, which can be used to print the contents of a DataArray.
+```swift
+public func format(columnWidth: Int? = nil,
+                   precision: Int? = nil,
+                   maxItems: Int = Int.max,
+                   maxCols: Int = 10,
+                   highlightThreshold: Float) -> String 
+```
+To print the first 3 items
+```swift
+var data = DataView(extent: [5, 1, 4, 3])
+try cpuFillGaussian(data: &data, mean: 0, std: 1.0)
+// print 3
+print(data.format(maxItems: 3))
+
+// print all
+print(data.format())
+```
