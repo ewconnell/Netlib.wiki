@@ -538,7 +538,7 @@ public mutating func rw(using stream: DeviceStream) throws -> UnsafeMutableRawPo
 A _DeviceStream_ is an abstraction for an asynchronous instruction queue. Optionally a device stream can be specified to make the data available on the associated device. If no stream is specified, the host is assumed.
 
 ## Discrete Memory Replication
-When using Unified memory access (UMA) devices, the _DataArray_ class maintains a single shared version of a _DeviceArray_. However when using discrete memory devices, data must be copied between devices to have a coherent view of the data.
+When using Unified memory access (UMA) devices, the _DataArray_ class maintains a single shared version of a _DeviceArray_. However when using discrete memory devices, data must be copied between devices to maintain a coherent user view of the data.
 
 When the caller takes a pointer, the _DataArray_ object automatically allocates a _DeviceArray_ if needed on the device associated with the specified _DeviceStream_.
 
