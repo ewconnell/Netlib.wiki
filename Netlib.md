@@ -29,19 +29,37 @@
 The following are the Linux setup instructions.
 
 1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
-2) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
-3) Optionally install SourceKit dependencies needed for CLion debugging
+2) Install Cuda
+* First make sure your graphics card driver is up to date
+* Install Cuda 8.0 (or 9.0) for Ubuntu 16.04
 ```sh
-$ sudo apt-get update
-$ sudo apt-get install libblocksruntime0
+sudo apt-get update
+sudo apt-get install wget -y --no-install-recommends
+wget "http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1604/x86_64/cuda-repo-ubuntu1604_8.0.61-1_amd64.deb"
+sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
+sudo apt-get update
+sudo apt-get install cuda
+```
+3) Install cuDNN 7.0 (or 6.0)
+```sh
+CUDNN_URL="http://developer.download.nvidia.com/compute/redist/cudnn/v7/cudnn-8.0-linux-x64-v7.tgz"
+wget ${CUDNN_URL}
+sudo tar -xzf cudnn-8.0-linux-x64-v7.tgz -C /usr/local
+rm cudnn-8.0-linux-x64-v7.tgz
+sudo ldconfig
 ```
 4) Install Netlib dependencies
 ```sh
-$ sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
+sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
 ```
-5) Test the installation  
-The _diagnosticExample_ test program performs 5 training runs and displays the mean training time. The release build is much faster!
-* Using CLion - open the CMakeLists.txt project, select the "diagnosticExample" target, build and run. 
+5) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
+6) Optionally install SourceKit dependencies needed for CLion debugging
+```sh
+sudo apt-get install libblocksruntime0
+```
+7) Test the installation  
+The _trainXmlModel_ test program performs a training run and displays the results. The _diagnosticExample_ performs 5 training runs and displays the mean training time. The release builds are much faster!
+* Using CLion - open the CMakeLists.txt project, select the "trainXmlModel" target, build and run. 
 * Using terminal - <TODO>
 
 ***
