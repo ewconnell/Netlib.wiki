@@ -443,6 +443,28 @@ The first three examples do not specify a class name, so they will match any cla
 </Function>
 ```
 
+The ModelELementContainer defaultValues property is a dictionary that can be set as a convenience. It can only be used for Default values, not objects. For example:
+```xml
+<Function defaultValues="Convolution.pad: 1, Convolution.activationMode: relu">
+  <items>
+    <Convolution/>
+  </items>
+</Function>
+```
+Is equal to
+```xml
+<Function>
+  <defaults>
+    <Default property="Convolution.pad" value="1"/>
+    <Default property="Convolution.activationMode" value="relu"/>
+  </defaults>
+  <items>
+    <Convolution/>
+  </items>
+</Function>
+```
+This feature is demonstrated in the [vggnet xml example](#Templates)
+
 ***
 ## Remote Models
 I was interested in exploring the concept of loading or creating a model on one device and transparently running it remotely keeping the instance synchronized. 
