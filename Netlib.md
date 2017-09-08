@@ -443,7 +443,7 @@ The first three examples do not specify a class name, so they will match any cla
 </Function>
 ```
 
-The ModelELementContainer defaultValues property is a dictionary that can be set as a convenience. It can only be used for Default values, not objects. For example:
+The _ModelELementContainer.defaultValues_ property is a dictionary that can be set as a convenience. It can only be used for default values, not objects. For example:
 ```xml
 <Function defaultValues="Convolution.pad: 1, Convolution.activationMode: relu">
   <items>
@@ -463,7 +463,7 @@ Is equal to
   </items>
 </Function>
 ```
-This feature is demonstrated in the [vggnet xml example](#Templates)
+This feature is demonstrated in the [vggnet xml example](#templates)
 
 ***
 ## Remote Models
