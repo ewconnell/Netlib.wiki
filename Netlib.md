@@ -5,25 +5,24 @@
 * [Installation](#installation)
 * [Overview](#overview)
 * [Performance](#initial-performance)
-* [Architecture](#architecture)
-  * [Language Choice](#language-choice)
-  * [Creating Models](#creating-models)
-    * [Model Elements](#model-elements)
-    * [Connections](#connections)
-    * [Templates](#templates)
-    * [Events](#events)
-    * [Properties](#properties)
-      * [Accessors](#accessors)
-    * [Remote Models](#remote-models)
-    * [Model and Property Versioning](#model-and-property-versioning)
-  * [Compute Service](#compute-service)
-  * [Data](#data)
-    * [Data Types](#data-types)
-    * [DataArray](#dataarray)
-    * [Data Shape](#data-shape)
-    * [DataView](#dataview)
-    * [Data Access](#data-access)
-      * [Discrete Memory Replication](#discrete-memory-replication)
+* [Language Choice](#language-choice)
+* [Creating Models](#creating-models)
+  * [Model Elements and Containers](#model-elements-and-containers)
+  * [Connections](#connections)
+  * [Templates](#templates)
+  * [Events](#events)
+  * [Properties](#properties)
+    * [Accessors](#accessors)
+  * [Remote Models](#remote-models)
+  * [Model and Property Versioning](#model-and-property-versioning)
+* [Compute Service](#compute-service)
+* [Data](#data)
+  * [Data Types](#data-types)
+  * [DataArray](#dataarray)
+  * [Data Shape](#data-shape)
+  * [DataView](#dataview)
+  * [Data Access](#data-access)
+    * [Discrete Memory Replication](#discrete-memory-replication)
 
 ***
 # Installation
@@ -177,7 +176,7 @@ let mnistClassifier = Function {
 ```
 
 ***
-## Model Elements
+## Model Elements and Containers
 Model elements have named inputs and outputs and are used to perform actions. Most elements are filters with a single _input_ and output _data_ connector. Source elements like _Database_ have no inputs, but define _data_ and _labels_ outputs.
 
 The _ModelElementContainer_ class is the base for the _Model_ and _Function_ classes. It is used for namespace organization, the _Defaults_ collection, and abstraction of inputs and outputs to aid in reusability. A _ModelElementContainer_ is conceptually used like any other element. During the setup process connection names are resolved and elements are directly connected as a flat computational graph.
