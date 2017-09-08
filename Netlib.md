@@ -31,7 +31,7 @@ The following are the Linux setup instructions.
 
 1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
 2) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
-3) Install SourceKit dependencies needed for debugging
+3) Optionally install SourceKit dependencies needed for CLion debugging
 ```sh
 $ sudo apt-get update
 $ sudo apt-get install libblocksruntime0
@@ -40,7 +40,10 @@ $ sudo apt-get install libblocksruntime0
 ```sh
 $ sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
 ```
-
+5) Test the installation  
+The _diagnosticExample_ test program performs 5 training runs and displays the mean training time. The release build is much faster!
+* Using CLion - open the CMakeLists.txt project, select the "diagnosticExample" target, build and run. 
+* Using terminal - <TODO>
 
 ***
 # Overview
