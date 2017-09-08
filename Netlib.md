@@ -684,7 +684,38 @@ let model = Model {
   $0.log.categories = [.dataCopy, .dataMutation]
 }
 ```
-The output would look similar to this
+The output would look similar to
+```sh
+status    :   default device: TITAN Xp   id: cuda.0
+status    :   ******************************************************************
+status    :   Begin training: mnistClassifier
+diagnostic: [COPY   ] model.items.solver(0).items.trainingDb(398) host ---> d0_s0 elements: 47065088
+diagnostic: [COPY   ] model.items.solver(0).items.trainingDb(399) host ---> d0_s0 elements: 60032
+diagnostic: [COPY   ] model.items.solver(0).items.mnistClassifier.items.convolution(7).weights(300566) host ---> d0_s0 elements: 500
+diagnostic: [COPY   ] model.items.solver(0).items.mnistClassifier.items.convolution(5).weights(300596) host ---> d0_s0 elements: 25000
+diagnostic: [COPY   ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(3).weights(300626) host ---> d0_s0 elements: 400000
+diagnostic: [COPY   ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(1).weights(300651) host ---> d0_s0 elements: 5000
+diagnostic: [COPY   ] model.items.solver(0).tests.test(0).items.validationData.items.validationDb(300888) host ---> d0_s6 elements: 7840000
+diagnostic: [COPY   ] model.items.solver(0).tests.test(0).items.validationData.items.validationDb(300889) host ---> d0_s6 elements: 10000
+status    :   Test accuracy:     7.70%  epoch:  1.001  func: validationData
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(1).bias(300653)  elements: 10
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(7).bias(300569)  elements: 20
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(1).weights(300651)  elements: 5000
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(3).bias(300628)  elements: 500
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(7).weights(300566)  elements: 500
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(5).weights(300596)  elements: 25000
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(5).bias(300599)  elements: 50
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(3).weights(300626)  elements: 400000
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(1).bias(351006)  elements: 10
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(7).bias(351011)  elements: 20
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(1).weights(351016)  elements: 5000
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(3).bias(351021)  elements: 500
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(7).weights(351026)  elements: 500
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(5).weights(351031)  elements: 25000
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(5).bias(351036)  elements: 50
+diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(3).weights(351041)  elements: 400000
+status    :   Test accuracy:    95.50%  epoch:  1.534  func: validationData:1
+```
 
 # Object Tracking
 The _ObjectTracker_ singleton class is used to track init/deinit for all class objects. On init, all objects register and receive a unique tracking Id. This is used to report unreleased object instances in detail to simplify finding potential retain cycles.
