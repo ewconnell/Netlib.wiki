@@ -732,7 +732,7 @@ guard let path = Bundle.main.path(forResource: modelName, ofType: "xml") else { 
 try model.load(contentsOf: URL(fileURLWithPath: path))
 try model.setup()
 ```
-This is the connections diagnostic output for the MNIST model with Sol__ver and training databases
+This is the connections diagnostic output for the MNIST model with _Solver_ and training databases. Note the full namespace path is shown for containers.
 ```sh
 diagnostic:     container connections ------------------------------------------
 diagnostic:     model.items.solver(0).items.mnistClassifier
