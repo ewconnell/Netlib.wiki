@@ -21,7 +21,7 @@
   * [DataArray](#dataarray)
   * [Data Shape](#data-shape)
   * [DataView](#dataview)
-    * [Examining Data Values](#examining-data-values)
+    * [Examining Arrays](#examining-arrays)
   * [Data Access](#data-access)
     * [Discrete Memory Replication](#discrete-memory-replication)
 
@@ -547,7 +547,7 @@ A _DataView_ is a struct that presents a shaped view of an associated _DataArray
 
 Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multithreaded access. The caller manages synchronization between views.
 
-### Examining Data Values
+### Examining Arrays
 The DataView object has a format function, which can be used to print the contents of a DataArray.
 ```swift
 public func format(columnWidth: Int? = nil,
@@ -641,3 +641,46 @@ The _DataArray_ maintains a replication list of _DeviceArray_ objects and versio
 No copying is required if multiple accesses in a row are made to the same DeviceArray on the same stream device. Since memory is not allocated until the first access, data is only allocated where it is used. So temporary GPU device arrays will not cause any memory to be shadowed on the host or other devices.
 
 GPUs with paging hardware can be considered a UMA device, however so far performance tests have indicated that it is still faster to manage the memory through explicit asynchronous copy operations.
+
+# Logging and Diagnostics
+The Log class is used to record diagnostic information during setup and model execution. The user can set the LogLevel to obtain the desired amount of information.
+```swift
+public enum LogLevel : Int, AnyConvertible, Comparable {
+  case error, warning, status, diagnostic
+}
+```
+To set the model's logging level
+```swift
+let model = Model()
+model.log.logLevel = .status
+```
+Diagnostic messages specify their LogCategory(s) when reporting. If they match the currently desired log categories, the message is written to the output. The current diagnostic categories are:
+```swift
+public struct LogCategories: OptionSet, AnyConvertible {
+  public let rawValue: Int
+  public static let connections       = LogCategories(rawValue: 1 << 0)
+  public static let dataAlloc         = LogCategories(rawValue: 1 << 1)
+  public static let dataCopy          = LogCategories(rawValue: 1 << 2)
+  public static let dataMutation      = LogCategories(rawValue: 1 << 3)
+  public static let defaultsLookup    = LogCategories(rawValue: 1 << 4)
+  public static let evaluate          = LogCategories(rawValue: 1 << 5)
+  public static let setup             = LogCategories(rawValue: 1 << 7)
+  public static let setupBackward     = LogCategories(rawValue: 1 << 8)
+  public static let setupForward      = LogCategories(rawValue: 1 << 9)
+  public static let streamAlloc       = LogCategories(rawValue: 1 << 10)
+  public static let streamSync        = LogCategories(rawValue: 1 << 11)
+  public static let context           = LogCategories(rawValue: 1 << 12)
+  public static let tryDefaultsLookup = LogCategories(rawValue: 1 << 13)
+  public static let download          = LogCategories(rawValue: 1 << 14)
+}
+```
+If you want to watch data copies and mutations during execution, then set the logging to
+```swift
+let model = Model {
+  $0.log.logLevel = .diagnostic
+  $0.log.categories = [.dataCopy, .dataMutation]
+}
+```
+
+
+
