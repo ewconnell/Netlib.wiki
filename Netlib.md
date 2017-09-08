@@ -25,6 +25,8 @@
   * [Data Access](#data-access)
     * [Discrete Memory Replication](#discrete-memory-replication)
 * [Logging and Diagnostics](#logging-and-diagnostics)
+  * [Data Diagnostic Example](#data-diagnostic-example)
+  * [Connections Diagnostic Example](#connections-diagnostic-example)
 * [Object Tracking](#object-tracking)
 
 ***
@@ -677,6 +679,8 @@ public struct LogCategories: OptionSet, AnyConvertible {
   public static let download          = LogCategories(rawValue: 1 << 14)
 }
 ```
+# Data Diagnostic Example
+
 If you want to watch data copies and mutations during execution, then set the logging to
 ```swift
 let model = Model {
@@ -715,6 +719,84 @@ diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convol
 diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.convolution(5).bias(351036)  elements: 50
 diagnostic:   [MUTATE ] model.items.solver(0).items.mnistClassifier.items.fullyconnected(3).weights(351041)  elements: 400000
 status    :   Test accuracy:    95.50%  epoch:  1.534  func: validationData:1
+```
+# Connections Diagnostic Example
+To examine the connections for the final flattened computational graph that will be executed
+```swift
+let model = Model {
+  $0.log.logLevel = .diagnostic
+  $0.log.categories = [.connections]
+}
+let modelName = "samples/mnist/mnistClassifierSolver"
+guard let path = Bundle.main.path(forResource: modelName, ofType: "xml") else { exit(1) }
+try model.load(contentsOf: URL(fileURLWithPath: path))
+try model.setup()
+```
+This is the connections diagnostic output for the MNIST model with Sol__ver and training databases
+```sh
+diagnostic:     container connections ------------------------------------------
+diagnostic:     model.items.solver(0).items.mnistClassifier
+diagnostic:       [.labels] --> [.labelsInput] (pass through)
+diagnostic:       [.data] --> softmax(0).data
+diagnostic:       • softmax(0).input --> fullyconnected(1).data
+diagnostic:       • fullyconnected(1).input --> activation(2).data
+diagnostic:       • activation(2).input --> fullyconnected(3).data
+diagnostic:       • fullyconnected(3).input --> pooling(4).data
+diagnostic:       • pooling(4).input --> convolution(5).data
+diagnostic:       • convolution(5).input --> pooling(6).data
+diagnostic:       • pooling(6).input --> convolution(7).data
+diagnostic:       • convolution(7).input --> [.input]
+diagnostic:       • softmax(0).labelsInput --> [.labelsInput]
+status    :   default device: TITAN Xp   id: cuda.0
+diagnostic:         
+diagnostic:         container connections --------------------------------------
+diagnostic:         model.items.solver(0).tests.test(0).items.validationData.items.function(1)
+diagnostic:           [.labels] --> [.labelsInput] (pass through)
+diagnostic:           [.data] --> softmax(0).data
+diagnostic:           • softmax(0).input --> fullyconnected(1).data
+diagnostic:           • fullyconnected(1).input --> activation(2).data
+diagnostic:           • activation(2).input --> fullyconnected(3).data
+diagnostic:           • fullyconnected(3).input --> pooling(4).data
+diagnostic:           • pooling(4).input --> convolution(5).data
+diagnostic:           • convolution(5).input --> pooling(6).data
+diagnostic:           • pooling(6).input --> convolution(7).data
+diagnostic:           • convolution(7).input --> [.input]
+diagnostic:           • softmax(0).labelsInput --> [.labelsInput]
+diagnostic:       
+diagnostic:       container connections ----------------------------------------
+diagnostic:       model.items.solver(0).tests.test(0).items.validationData
+diagnostic:         [.labels] --> [.labelsInput] (pass through)
+diagnostic:         [.data] --> accuracy(0).data
+diagnostic:         • accuracy(0).input --> function(1).data
+diagnostic:             direct connect: accuracy(0).input --> function(1).softmax(0).data
+diagnostic:         • function(1).input --> validationDb.data
+diagnostic:             direct connect: function(1).convolution(7).input --> validationDb.data
+diagnostic:         • function(1).labelsInput --> validationDb.labels
+diagnostic:             direct connect: function(1).softmax(0).labelsInput --> validationDb.labels
+diagnostic:         • accuracy(0).labelsInput --> validationDb.labels
+diagnostic:     
+diagnostic:     container connections ------------------------------------------
+diagnostic:     model.items.solver(0).tests.test(0)
+diagnostic:       [.labels] --> [.labelsInput] (pass through)
+diagnostic:       [.data] --> validationData.data
+diagnostic:       • validationData.input --> [test(0).input]
+diagnostic:       • validationData.labelsInput --> [test(0).labelsInput]
+diagnostic:   
+diagnostic:   container connections --------------------------------------------
+diagnostic:   model.items.solver(0)
+diagnostic:     [.labels] --> trainingDb.labels (redirected)
+diagnostic:     [.data] --> mnistClassifier.data
+diagnostic:     • mnistClassifier.input --> trainingDb.data
+diagnostic:         direct connect: mnistClassifier.convolution(7).input --> trainingDb.data
+diagnostic:     • mnistClassifier.labelsInput --> trainingDb.labels
+diagnostic:         direct connect: mnistClassifier.softmax(0).labelsInput --> trainingDb.labels
+diagnostic: 
+diagnostic: container connections ----------------------------------------------
+diagnostic: model
+diagnostic:   [.labels] --> [.labelsInput] (pass through)
+diagnostic:   [.data] --> solver(0).data
+diagnostic:   • solver(0).input --> [model.input]
+diagnostic:   • solver(0).labelsInput --> [model.labelsInput]
 ```
 
 # Object Tracking
