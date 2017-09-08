@@ -29,9 +29,9 @@
 The following are the Linux setup instructions.
 
 1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
-2) Install Cuda
-* First make sure your graphics card driver is up to date
-* Install Cuda 8.0 (or 9.0) for Ubuntu 16.04
+2) Install Cuda 8.0 (or 9.0) for Ubuntu 16.04
+* First make sure your graphics card driver is up to date!
+* Then download and install
 ```sh
 sudo apt-get update
 sudo apt-get install wget -y --no-install-recommends
