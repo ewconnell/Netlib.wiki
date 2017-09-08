@@ -13,6 +13,8 @@
   * [Events](#events)
   * [Properties](#properties)
     * [Accessors](#accessors)
+    * [Serialization](#serialization)
+    * [Defaults](#defaults)
   * [Remote Models](#remote-models)
   * [Model and Property Versioning](#model-and-property-versioning)
 * [Compute Service](#compute-service)
@@ -418,6 +420,28 @@ Properties are defined as normal Swift properties. Getting the value of a proper
 ### Accessors
 An accessor must be defined for each property to enable automated XML and JSON serialization. Adding the accessor, adds an entry in the object’s property dictionary. This establishes a namespace hierarchy, and exposes a dynamic property model to interface with UI elements directly.
 At the time Swift Mirror APIs only allowed getting but not setting of properties, so it wasn’t a viable option. I believe Swift 4.0 is adding KV coding back in, but I haven’t investigated yet whether it is viable.
+
+### Serialization
+The Model class implements the XmlConvertible and JsonConvertible protocols. XML is intended for the storage of model definitions, and JSON is intended for incremental update synchronization with remote models. 
+
+### Defaults
+_ModelElementContainers_ implement an optional _Defaults_ collection of _Default_ objects. A _Default_ object defines a mapping between a "class.propertyPath" and a value or object. If the class is not specified, then it can match any class with the specified property.
+
+When a model element is attached to a model, it's namespace context is set. Properties on the element that have not been explicitly set (they are default), are looked up from that point towards the root. If a Defaults collection is found, it is searched for a matching class.propertyPath name. If found, the associated value is assigned to the element property. This allows the user to easily configure a model, and even in an outer scope external to a reusable component.
+
+The first three examples do not specify a class name, so they will match any class that has a matching property path. The last two will only match the _Database_ and _ImageCodec_ class properties.
+```xml
+<Function>
+  <defaults>
+    <Default property=".cacheDir" value="~/Documents/data/cache/mnist/"/>
+    <Default property=".dataDir" value="~/Documents/data/mnist/"/>
+    <Default property=".weights.fillMethod" value="xavier"/>
+    <Default property="Database.dataType" value="real16F"/>
+    <Default property="ImageCodec.format"
+             object="{ImageFormat encoding='png' channelFormat='gray'/}"/>
+  </defaults>
+</Function>
+```
 
 ***
 ## Remote Models
