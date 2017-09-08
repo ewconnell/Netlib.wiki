@@ -61,8 +61,11 @@ sudo apt-get install libblocksruntime0
 ```
 7) Test the installation  
 The _trainXmlModel_ test program performs a training run and displays the results. The _diagnosticExample_ performs 5 training runs and displays the mean training time. The release builds are much faster!
+
+Building this project required combining make with the Swift Package Manager build system. Neither one can do the whole job. Eventually the SPM should be able to do the whole job.
+
 * Using CLion - open the CMakeLists.txt project, select the "trainXmlModel" target, build and run. 
-* Using terminal - <TODO>
+* Using terminal - TODO there seems to be a problem with building from the command line. Probably CMakeLists.txt needs changes.
 
 ***
 # Overview
