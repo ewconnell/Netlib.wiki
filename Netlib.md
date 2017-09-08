@@ -41,9 +41,10 @@ sudo apt-get update
 sudo apt-get install cuda
 ```
 3) Install cuDNN 7.0 (or 6.0)
+* First visit the NVIDIA cuDNN [download](https://developer.nvidia.com/rdp/cudnn-download) site and register
+* Download "cuDNN v7.0 Library for Linux" for Cuda 8.0
+* Then install
 ```sh
-CUDNN_URL="http://developer.download.nvidia.com/compute/redist/cudnn/v7/cudnn-8.0-linux-x64-v7.tgz"
-wget ${CUDNN_URL}
 sudo tar -xzf cudnn-8.0-linux-x64-v7.tgz -C /usr/local
 rm cudnn-8.0-linux-x64-v7.tgz
 sudo ldconfig
