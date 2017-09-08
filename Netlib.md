@@ -539,9 +539,10 @@ public mutating func rw(using stream: DeviceStream) throws -> UnsafeMutableRawPo
 A _DeviceStream_ is an abstraction for an asynchronous instruction queue. Optionally a device stream can be specified to make the data available on the associated device. If no stream is specified, the host is assumed.
 
 ## Discrete Memory Replication
-When using a device that supports unified memory access (UMA), there is only one shared version of a data array. However in the case of non-UMA devices, data must be copied between host and devices in a synchronized manner.
-When a pointer is taken, the DataArray object automatically allocates a DeviceArray as needed on the device associated with the DeviceStream.
+Unified memory access (UMA) devices maintain a single shared version of a data array. However when using discrete memory devices, data must be copied between devices in a synchronized manner.
 
-The DataArray maintains a replication list of DeviceArray objects and version numbers for each. When a read-write pointer is taken, that device array becomes the new master. When any pointer is taken, if the required device array’s version does not match the master, data is automatically copied and the version is updated to the master version.
+When the caller takes a pointer, the _DataArray_ object automatically allocates a _DeviceArray_ if needed on the device associated with the specified _DeviceStream_.
 
-If multiple accesses in a row are made on the same device, no copying is required. Since memory is not allocated until the first access, data is only allocated where it is used. So temporary GPU device arrays will not cause any memory to be allocated on the host.
+The _DataArray_ maintains a replication list of _DeviceArray_ objects and version numbers for each. When a read-write pointer is taken, that device array becomes the new master. When any pointer is taken, if the target device array’s version does not match the master version, data is automatically copied so the target and master are synchronized.
+
+No copying is required if multiple accesses in a row are made to the same DeviceArray on the same stream device. Since memory is not allocated until the first access, data is only allocated where it is used. So temporary GPU device arrays will not cause any memory to be shadowed on the host or other devices.
