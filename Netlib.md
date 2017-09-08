@@ -25,6 +25,7 @@
   * [Data Access](#data-access)
     * [Discrete Memory Replication](#discrete-memory-replication)
 * [Logging and Diagnostics](#logging-and-diagnostics)
+* [Object Tracking](#object-tracking)
 
 ***
 # Installation
@@ -685,5 +686,10 @@ let model = Model {
 ```
 The output would look similar to this
 
+# Object Tracking
+The _ObjectTracker_ singleton class is used to track init/deinit for all class objects. On init, all objects register and receive a unique tracking Id. This is used to report unreleased object instances in detail to simplify finding potential retain cycles.
+
+The _debuggerRegisterBreakId_ and _debuggerRemoveBreakId_ member variables can be set to cause LLDB to break when hit.
+The _getActiveObjectInfo_ function can be called to dump a list of active objects with detailed information to simplify identifying them.
 
 
