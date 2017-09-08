@@ -86,7 +86,7 @@ Image and video applications have large feature vectors, but I believe there are
 
 A new driver model will be crucial for the future, because too much time is wastefully being spent repeatedly encoding the same instructions per inference/training iteration. Apple's Metal driver model appears to be a display list type of approach, where the app encodes instructions once and then repeatedly executes them as a batch operation. This will have a tremendous efficiency impact and hopefully will be supported by NVIDIA in the near future.
 
-Below is a performance comparison for MNIST training, with Netlib showing a 4X performance advantage. Networking was turned off during the test to avoid random system overhead.
+Below is a performance comparison for MNIST training, with Netlib showing a 4X performance advantage.
 
 Test system:
 * Ubuntu 16.04
@@ -104,7 +104,7 @@ SGD settings varied, but didn’t seem to have any impact on execution times.
 | TensorFlow | 68%                  |           31.2 sec |
 | Netlib     | 92%                  |            7.5 sec |
 
-It’s interesting to note that TensorFlow has a higher GPU utilization than Caffe2 but requires the same amount of time, which seems to imply it uses the GPU less efficiently.
+Times vary slightly from run to run, with Netlib times ranging from 7.2 - 8.0 seconds.
 
 ### Result Accuracy
 There is an inconsistency with training accuracy. I suspect it's related to variations in the SGD update method and needs to be investigated further.
