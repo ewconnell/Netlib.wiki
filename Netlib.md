@@ -24,6 +24,7 @@
     * [Examining Arrays](#examining-arrays)
   * [Data Access](#data-access)
     * [Discrete Memory Replication](#discrete-memory-replication)
+* [Logging and Diagnostics](#logging-and-diagnostics)
 
 ***
 # Installation
@@ -642,6 +643,7 @@ No copying is required if multiple accesses in a row are made to the same Device
 
 GPUs with paging hardware can be considered a UMA device, however so far performance tests have indicated that it is still faster to manage the memory through explicit asynchronous copy operations.
 
+***
 # Logging and Diagnostics
 The Log class is used to record diagnostic information during setup and model execution. The user can set the LogLevel to obtain the desired amount of information.
 ```swift
@@ -649,7 +651,7 @@ public enum LogLevel : Int, AnyConvertible, Comparable {
   case error, warning, status, diagnostic
 }
 ```
-To set the model's logging level
+To set the model's log level
 ```swift
 let model = Model()
 model.log.logLevel = .status
@@ -681,6 +683,7 @@ let model = Model {
   $0.log.categories = [.dataCopy, .dataMutation]
 }
 ```
+The output would look similar to this
 
 
 
