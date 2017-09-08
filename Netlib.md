@@ -561,7 +561,7 @@ public func format(columnWidth: Int? = nil,
 To print the first 3 items
 ```swift
 var data = DataView(extent: [5, 1, 4, 3])
-try cpuFillGaussian(data: &data, mean: 0, std: 1.0)
+try cpuFillUniform(data: &data, range: 0...1)
 // print 3
 print(data.format(maxItems: 3))
 
