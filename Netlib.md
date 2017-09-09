@@ -80,9 +80,8 @@ do {
   guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else {
     fatalError("Resource not found: \(fileName)")
   }
-  let url = URL(fileURLWithPath: path)
 
-  let model = try Model(contentsOf: url, logLevel: .status)
+  let model = try Model(contentsOf: URL(fileURLWithPath: path))
   try model.train()
 
 } catch {
