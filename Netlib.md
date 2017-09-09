@@ -77,7 +77,9 @@ import Netlib
 
 do {
   let fileName = "samples/mnist/mnistClassifierSolver"
-  guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else { exit(1) }
+  guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else {
+    fatalError("Resource not found: \(fileName)")
+  }
   let url = URL(fileURLWithPath: path)
 
   let model = try Model(contentsOf: url, logLevel: .status)
