@@ -294,22 +294,22 @@ So the following resolve to the same flat graph
 ```
 ## Connections
 Connections between elements can be:
-* Explicit - an input source is defined by _elementName.connectorName_. If the element name is omitted, then the element container is implied.
+* **Explicit** - an input source is defined by _elementName.connectorName_. If the element name is omitted, then the element container is implied.
 ```xml
 <Pooling input=”conv1.data”/>
 <Convolution name=”conv1” filterSize="5" outputChannels="20"/>
 ```
-* Partially explicit - the input element is specified but the data connector is implied.
+* **Partially explicit** - the input element is specified but the data connector is implied.
 ```xml	
 <Pooling input=”conv1”/>
 <Convolution name=”conv1” filterSize="5" outputChannels="20"/>
 ```
-* Implied – if the input is not specified then the output of the next element is the implied source.
+* **Implied** – if the input is not specified then the output of the next element is the implied source.
 ```xml	
 <Pooling/>
 <Convolution filterSize="5" outputChannels="20"/>
 ```
-* Deferred – elements can connect to container connectors, which won’t be resolved until setup time. This allows a function to be reused. The _Softmax_ labelsInput is connected to the _Function_ (container) _labelsInput_ connector. 
+* **Deferred** – elements can connect to container connectors, which won’t be resolved until setup time. This allows a function to be reused. The _Softmax_ labelsInput is connected to the _Function_ (container) _labelsInput_ connector. 
 ```xml
 <Function>
   <items>
