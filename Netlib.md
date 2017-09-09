@@ -465,7 +465,9 @@ An accessor must be defined for each property to enable automated XML and JSON s
 At the time Swift Mirror APIs only allowed getting but not setting of properties, so it wasn’t a viable option. I believe Swift 4.0 is adding KV coding back in, but I haven’t investigated yet whether it is viable.
 
 ### Serialization
-The Model class implements the XmlConvertible and JsonConvertible protocols. XML is intended for the storage of model definitions, and JSON is intended for incremental update synchronization with remote models. 
+The Model class implements the XmlConvertible and JsonConvertible protocols. XML is intended for the storage of model definitions, and JSON is intended for incremental update synchronization with remote models.
+
+See [Model and Property Versioning](#model-and-property-versioning) for serialization examples
 
 ### Defaults
 _ModelElementContainers_ implement an optional _Defaults_ collection of _Default_ objects. A _Default_ object defines a mapping between a "class.propertyPath" and a value or object. If the class is not specified, then it can match any class with the specified property.
