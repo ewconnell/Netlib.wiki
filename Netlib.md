@@ -72,10 +72,33 @@ sudo apt-get install libblocksruntime0
 7) Test the installation  
 The _trainXmlModel_ test program performs a training run and displays the results. The _diagnosticExample_ performs 5 training runs and displays the mean training time. The release builds are much faster!
 
-Building this project required combining make with the Swift Package Manager build system. Neither one can do the whole job. Eventually the SPM should be able to do the whole job.
-
-* Using CLion - open the CMakeLists.txt project, select the "trainXmlModel" target, build and run. 
-* Using terminal - TODO there seems to be a problem with building from the command line. Probably CMakeLists.txt needs changes.
+Building this project required combining make with the Swift Package Manager build system. Eventually the SPM should be able to do the whole job.
+* First cd to where you cloned the repository, we'll use ~/Documents/Netlib in this example
+* For a release build
+```sh
+cd ~/Documents/Netlib
+mkdir release && cd release
+cmake -DCMAKE_BUILD_TYPE=Release -G "CodeBlocks - Unix Makefiles" ..
+make trainXmlModel -j12
+```
+* For a debug build
+```sh
+cd ~/Documents/Netlib
+mkdir debug && cd debug
+cmake -DCMAKE_BUILD_TYPE=Debug -G "CodeBlocks - Unix Makefiles" ..
+make trainXmlModel -j12
+```
+The Swift Package Manager puts the binaries in the ".build" directory.
+To run the release example
+```sh
+cd ~/Documents/Netlib
+.build/release/trainXmlModel
+```
+To run the debug example
+```sh
+cd ~/Documents/Netlib
+.build/debug/trainXmlModel
+```
 
 ***
 # Overview
