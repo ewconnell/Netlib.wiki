@@ -71,9 +71,25 @@ sudo apt-get install libblocksruntime0
 ```
 7) Test the installation  
 The _trainXmlModel_ test program performs a training run and displays the results. The _diagnosticExample_ performs 5 training runs and displays the mean training time. The release builds are much faster!
+```swift
+import Foundation
+import Netlib
+
+do {
+  let fileName = "samples/mnist/mnistClassifierSolver"
+  guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else { exit(1) }
+  let url = URL(fileURLWithPath: path)
+
+  let model = try Model(contentsOf: url, logLevel: .status)
+  try model.train()
+
+} catch {
+  print(String(describing: error))
+}
+```
 
 Building this project required combining make with the Swift Package Manager build system. Eventually the SPM should be able to do the whole job.
-* First cd to where you cloned the repository, we'll use ~/Documents/Netlib in this example
+* In this example we'll use ~/Documents/Netlib as the repository location 
 * For a release build
 ```sh
 cd ~/Documents/Netlib
@@ -91,14 +107,13 @@ make trainXmlModel -j12
 The Swift Package Manager puts the binaries in the ".build" directory.
 To run the release example
 ```sh
-cd ~/Documents/Netlib
-.build/release/trainXmlModel
+~/Documents/Netlib/.build/release/trainXmlModel
 ```
 To run the debug example
 ```sh
-cd ~/Documents/Netlib
-.build/debug/trainXmlModel
+~/Documents/Netlib/.build/debug/trainXmlModel
 ```
+* **Note**: the _diagnosticExample_ performs 5 runs and displays the mean training time. The first run is excluded to remove the time Cuda needs to initialize, which is about 2 seconds. The first run is also excluded in the python benchmark tests for Caffe2 and TensorFlow.
 
 ***
 # Overview
