@@ -18,6 +18,7 @@
   * [Remote Models](#remote-models)
   * [Model and Property Versioning](#model-and-property-versioning)
 * [Compute Service](#compute-service)
+  * [Multi GPU Support](#multi-gpu-support)
 * [Data](#data)
   * [Data Types](#data-types)
   * [DataArray](#dataarray)
@@ -606,6 +607,9 @@ The current design anticipated that the underlying parallel API would either be 
 CoreML relies on a blend of Metal and other libraries. I haven’t taken the time yet to consider how to best interact with CoreML.
 Currently the only compute service implemented is _CudaComputeService_.
 
+## Multi GPU Support
+Netlib is designed to use multiple GPUs. There is a fair amount of code currently in place, but this feature is currently still in progress.
+ 
 ***
 # Data
 Netlib has a flexible model for creating and accessing data arrays. 
