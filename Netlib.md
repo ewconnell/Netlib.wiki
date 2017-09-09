@@ -60,8 +60,12 @@ sudo ldconfig
 ```sh
 sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
 ```
-5) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
-6) Optionally install SourceKit dependencies needed for CLion debugging
+5) Clone the repository
+```sh
+git clone https://github.com/ewconnell/Netlib.git
+```
+6) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
+7) Optionally install SourceKit dependencies needed for CLion debugging
 ```sh
 sudo apt-get install libblocksruntime0
 ```
