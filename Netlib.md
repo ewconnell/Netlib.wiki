@@ -20,9 +20,9 @@
 * [Compute Service](#compute-service)
   * [Multi GPU Support](#multi-gpu-support)
 * [Data](#data)
-  * [Data Types](#data-types)
-  * [DataArray](#dataarray)
+  * [DataType](#datatype)
   * [Data Shape](#data-shape)
+  * [DataArray](#dataarray)
   * [DataView](#dataview)
     * [Examining Arrays](#examining-arrays)
   * [Data Access](#data-access)
@@ -614,7 +614,7 @@ Netlib is designed to use multiple GPUs. There is a fair amount of code currentl
 # Data
 Netlib has a flexible model for creating and accessing data arrays. 
 
-## Data Types
+## DataType
 Frameworks based on C++ use templates to statically compile a pipeline of functions for specific sample data types such as Float or Double. As the number of data types increase, it can lead to template code bloat.
 
 Netlib uses dynamic typing for all data arrays. All elements (e.g. _Convolution_, _FullyConnected_, etc.) are configured during the setup phase with the types needed to process the data type of their inputs. Once setup, the configuration of the computational graph remains constant. If properties are changed, then setup will be run again to reconfigure the graph appropriately.
@@ -627,11 +627,6 @@ public enum DataType : Int, AnyConvertible, BinarySerializable {
 ```
 Precompiled C++ templates should be faster, but the performance benchmark listed earlier makes it clear that using dynamic data types do not create significant overhead.
 
-## DataArray
-A _DataArray_ is a class object that represents a contiguous fixed size typed linear array. No data space is actually allocated until the first access is made.
-
-![DataArray Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DataArrayDiagram.png)
-
 ## Data Shape
 A data _Shape_ is a struct describing the arrangement and interpretation of a _DataArray_.  
 It's attributes are:
@@ -641,10 +636,17 @@ It's attributes are:
 * **strides** – the strides for each extent. If not specified, it is assumed the data is packed row major and the strides are calculated for the caller
 * **colMajor** – used to specify if the data is arranged in column major format to simplify interchange. The default is row major.
 
-## DataView
-A _DataView_ is a struct that presents a shaped view of an associated _DataArray_, along with a variety of access functions. Creation of a _DataView_ will automatically create a _DataArray_ if one is not specified, and _DataView_ has methods to create sub views.
+## DataArray
+A _DataArray_ is a class object that represents a contiguous fixed size typed linear array. No data space is actually allocated until the first access is made.
 
-Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multithreaded access. The caller manages synchronization between views.
+![DataArray Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DataArrayDiagram.png)
+
+## DataView
+A _DataView_ is a struct that presents a shaped view of an associated _DataArray_, along with a variety of access functions. Creation of a _DataView_ will automatically create a _DataArray_ if one is not specified.
+
+_DataView_ has methods to create sub views of an array. An important use of this is to divide a _DataArray_ into multiple sub-regions and operate on them in parallel. For example: when a batch of 64 image items is selected from the Database, they are all decoded and type converted on independent threads making full use of all cores on the host CPU. Operating on sub-regions in parallel on the GPU works the same way. Synchronization between sub views is managed by the caller.
+
+Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multi-threaded access. The caller manages synchronization between views.
 
 ### Examining Arrays
 The DataView object has a format function, which can be used to print the contents of a DataArray.
