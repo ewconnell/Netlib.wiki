@@ -24,6 +24,7 @@
   * [Data Shape](#data-shape)
   * [DataArray](#dataarray)
   * [DataView](#dataview)
+    * [Sub Views and Multi-threading](#sub-views-and-multi-threading)
     * [Examining Arrays](#examining-arrays)
   * [Data Access](#data-access)
     * [Discrete Memory Replication](#discrete-memory-replication)
@@ -644,6 +645,7 @@ A _DataArray_ is a class object that represents a contiguous fixed size typed li
 ## DataView
 A _DataView_ is a struct that presents a shaped view of an associated _DataArray_, along with a variety of access functions. Creation of a _DataView_ will automatically create a _DataArray_ if one is not specified.
 
+### Sub Views and Multi-threading
 _DataView_ has methods to create sub views of an array. An important use of this is to divide a _DataArray_ into multiple sub-regions and operate on them in parallel. For example: when a batch of 64 image items is selected from the Database, they are all decoded and type converted on independent threads making full use of all cores on the host CPU. Operating on sub-regions in parallel on the GPU works the same way. Synchronization between sub views is managed by the caller.
 
 ![DataArray Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DataSubViewDiagram.png)
