@@ -646,6 +646,8 @@ A _DataView_ is a struct that presents a shaped view of an associated _DataArray
 
 _DataView_ has methods to create sub views of an array. An important use of this is to divide a _DataArray_ into multiple sub-regions and operate on them in parallel. For example: when a batch of 64 image items is selected from the Database, they are all decoded and type converted on independent threads making full use of all cores on the host CPU. Operating on sub-regions in parallel on the GPU works the same way. Synchronization between sub views is managed by the caller.
 
+![DataArray Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DataSubViewDiagram.png)
+
 Data views manage both shared and copy-on-write semantics. Multiple concurrent views can be created to support multi-threaded access. The caller manages synchronization between views.
 
 ### Examining Arrays
