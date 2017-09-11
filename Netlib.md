@@ -583,12 +583,24 @@ A client application could use a web service to load and execute a long running 
 ***
 ## Databases
 Training and validation databases are created using the _Database_ element. The Database element is responsible for building a database by drawing data from a _DataSource_ and using a _DbProvider_ to operate on the database.
+A DataSource is used only once during the database build process. Subsequently all data requests from a consumer element are drawn from the database by the provider.
+
 ![Database Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DatabaseDiagram.png)
 
+The build process will perform any desired format and encoding transformations, along with optional verification for uniform size or number of channels.
 
 ### Database Providers
 
 ### Data Sources
+
+### Data Containers
+
+### Codecs
+
+### Database Build Process
+
+### Data Selection Process
+
 
 ***
 ## Compute Service
