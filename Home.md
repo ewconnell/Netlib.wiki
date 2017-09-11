@@ -11,7 +11,7 @@ The project goals are:
 * Create valuable new IP, and identify opportunities for additional IP exploration
 
 ## Swiftness
-Netlib has been developed while the Swift language and tools have been evolving. Several design decisions have been made along the way that are not ideally Swifty in order to work around compiler crashes, lldb crashes, runtime library crashes, unimplemented Foundation features on Linux, and performance problems. Most problems have been related to generics, protocols, and protocol extensions. In most cases, implementing objects as Swift classes allowed a work around for problems.
+Netlib, the Swift language, and tools have been developed concurrently. Several design decisions were made along the way that are not ideally Swift in order to work around compiler crashes, LLDB crashes, run-time library crashes, unimplemented Foundation features on Linux, and performance problems. Most problems have been related to generics, protocols, and protocol extensions. Implementing objects as Swift classes and using inheritance provided a work around for most problems.
 
 ***
 # Installation
