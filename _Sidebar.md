@@ -18,6 +18,7 @@
     * [Data Sources](#data-sources)
     * [Data Containers](#data-containers)
     * [Codecs](#codecs)
+    * [Data Selection](#data-selection)
 * [Compute Service](#compute-service)
   * [Multi GPU Support](#multi-gpu-support)
 * [Data](#data)
