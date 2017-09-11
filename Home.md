@@ -550,6 +550,22 @@ A DataSource is used only once during the database build process. Subsequently a
 
 The build process will perform any desired format and encoding transformations, along with optional verification for uniform size or number of channels.
 
+The Database element has two modes of operation: streamed or cached output.
+
+### Streamed Output
+If Database.streamOutput is set to true (default is false), then each batch of data is:
+* drawn from the database
+* decoded and data type converted in parallel on the host
+* transported across the PCI bus to the GPU
+* a DataView to the selected data is returned
+
+This uses the minimum amount of GPU memory, but requires each epoch to refetch, decode, and transport the same data over and over.
+
+### Cached Output
+The default Database output mode is cached. If sufficient GPU memory is available, the entire database is decoded, data type converted, and transported across the PCI bus to the GPU(s) only once.
+All subsequent data selections return a read only sub view of the data in memory. This is effectively returning a read only pointer with zero computational overhead. If memory is available, this mode is much faster.
+
+***
 ### Database Providers
 Database providers implement the _DbProvider_ protocol and are an abstraction that enables plugin database implementations. The currently implemented provider class is _LmdbProvider_, which implements the public protocols:
 * DbProvider
@@ -608,11 +624,28 @@ Data containers have an associated Codec that transforms the contained data into
   </items>
 </Solver>
 ```
+### Data Selection
+To retrieve data from the Database element directly, the _forward_ function is called with a _Selection_. For example:
+```swift
+do {
+  let fileName = "samples/mnist/mnistClassifierSolver"
+  guard let path = Bundle.main.path(forResource: fileName, ofType: "xml") else {
+    fatalError("Resource not found: \(fileName)")
+  }
+  let model = try Model(contentsOf: URL(fileURLWithPath: path))
+  try model.setup()
+  let db = model.find(type: Database.self, name: "trainingDb")!
+  db.streamOutput = true
+  _ = try db.forward(mode: .inference, selection: Selection(count: 5))
 
-### Database Build Process
-
-### Data Selection Process
-
+  var labels = DataView()
+  try db.copyOutput(connectorName: "labels", to: &labels)
+  print(labels.format())
+} catch {
+  print(String(describing: error))
+}
+```
+The _copyOutput_ function is needed to gather distributed data in the multi GPU case.
 
 ***
 ## Compute Service
