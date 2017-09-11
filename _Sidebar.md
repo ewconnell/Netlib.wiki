@@ -1,5 +1,5 @@
-* [Installation](#installation)
-* [Overview](#overview)
+* [Installation](https://github.com/ewconnell/Netlib/wiki/Netlib#installation)
+* [Overview](https://github.com/ewconnell/Netlib/wiki/Netlib#overview)
 * [Performance](#initial-performance)
 * [Language Choice](#language-choice)
 * [Creating Models](#creating-models)
