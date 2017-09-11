@@ -1,5 +1,5 @@
-* [Installation](#installation)
 * [Overview](#overview)
+* [Installation](#installation)
 * [Performance](#initial-performance)
 * [Language Choice](#language-choice)
 * [Creating Models](#creating-models)
