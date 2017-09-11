@@ -138,7 +138,6 @@ There is an inconsistency with training accuracy. I suspect it's related to vari
 
 
 ***
-# Architecture
 ## Language Choice
 The Swift language was chosen for
 * Host portability
@@ -552,12 +551,61 @@ A DataSource is used only once during the database build process. Subsequently a
 The build process will perform any desired format and encoding transformations, along with optional verification for uniform size or number of channels.
 
 ### Database Providers
+Database providers implement the _DbProvider_ protocol and are an abstraction that enables plugin database implementations. The currently implemented provider class is _LmdbProvider_, which implements the public protocols:
+* DbProvider
+* DbSession
+* DbData
+* DbDataCursor
+* DbTransaction
+* DbDataTransaction
+* DbDataTable
 
 ### Data Sources
+Data sources implement the _DataSource_ protocol. A data source is responsible for providing a read only random access view of the data items they describe. Currently implemented data sources are:
+* FileList
+* Mnist
+* TinyImageNet
+
+Data sources are responsible for downloading, unzipping, and parsing source archives, such as the case for _Mnist_ and _TinyImageNet_.
 
 ### Data Containers
+The DataSource.getItem(at Index: function returns a _ModelLabeledContainer_ that either contains or references the associated item data. Data containers have functions for encoding and decoding the data if needed.
+```swift
+public protocol ModelDataContainer : ModelObject, BinarySerializable {
+  var codec: Codec? { get set }
+  var codecType: CodecType? { get set }
+  var extent: [Int]? { get set }
+  var dataLayout: DataLayout { get set }
+  var dataType: DataType { get set }
+  var colMajor: Bool { get set }
+  var shape: Shape { get }
+  var sourceIndex: Int { get set }
+  var transform: Transform? { get set }
+  var uri: Uri? { get set }
+  var uriString: String? { get set }
+  var value: [Double]? { get set }
 
+  func decode(data: inout DataView) throws
+  func encode(completion: EncodedHandler) throws
+  func encodedShape() throws -> Shape
+}
+```
 ### Codecs
+Data containers have an associated Codec that transforms the contained data into the desired form for database storage or use during training. The codec type is set by the _DataSource_ based on the type of data. Codec settings can be easily specified in a Defaults collection. For example:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Solver>
+  <defaults>
+    <Default property="ImageCodec.format" 
+             object="{ImageFormat encoding='png' channelFormat='gray'/}"/>
+  </defaults>
+  <items>
+    <Function name="mnistClassifier" templateUri="{Uri string='mnistClassifier.xml'/}"
+              labelsInput="trainingDb.labels"/>
+    <Database name="trainingDb" connection="trainingDb" source="{Mnist dataSet='training'/}"/>
+  </items>
+</Solver>
+```
 
 ### Database Build Process
 
