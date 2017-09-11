@@ -566,8 +566,7 @@ The default Database output mode is cached. If sufficient GPU memory is availabl
 All subsequent data selections return a read only sub view of the data in memory. This is effectively returning a read only pointer with zero computational overhead. If memory is available, this mode is much faster.
 
 ### Output Data Type
-The _Database.dataType_ property can be set to specify the output sample type. The default is _real32F_
-Specifying _real16F_ will reduce all of the buffer sizes in half, if the extra precision is not needed.
+The _Database.dataType_ property (default _real32F_) can be set to specify the output sample type. Specifying _real16F_ will reduce all of the buffer sizes in half, if the extra precision is not needed.
 
 ***
 ### Database Providers
