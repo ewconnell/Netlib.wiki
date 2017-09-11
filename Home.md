@@ -600,9 +600,11 @@ Data containers have an associated Codec that transforms the contained data into
              object="{ImageFormat encoding='png' channelFormat='gray'/}"/>
   </defaults>
   <items>
-    <Function name="mnistClassifier" templateUri="{Uri string='mnistClassifier.xml'/}"
+    <Function name="mnistClassifier" 
+              templateUri="{Uri string='mnistClassifier.xml'/}"
               labelsInput="trainingDb.labels"/>
-    <Database name="trainingDb" connection="trainingDb" source="{Mnist dataSet='training'/}"/>
+    <Database name="trainingDb" connection="trainingDb"
+              source="{Mnist dataSet='training'/}"/>
   </items>
 </Solver>
 ```
