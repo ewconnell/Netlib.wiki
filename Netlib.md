@@ -17,7 +17,7 @@
     * [Defaults](#defaults)
   * [Remote Models](#remote-models)
   * [Model and Property Versioning](#model-and-property-versioning)
-  * [The Database Element](#the-database-element)
+  * [Databases](#databases)
     * [Database Providers](#database-providers)
     * [Data Sources](#data-sources)
 * [Compute Service](#compute-service)
@@ -581,7 +581,10 @@ do {
 A client application could use a web service to load and execute a long running model in the cloud. At launch time the client and server model version numbers are identical. As the server instance runs, properties are periodically updated to reflect progress, which causes the server model version number to be incremented. At any point in the future, any number of client applications can query the server instance for property changes since the last time they were updated which is defined by their local model version number.
 
 ***
-## The Database Element
+## Databases
+Training and validation databases are created using the _Database_ element. The Database element is responsible for building a database by drawing data from a _DataSource_ and using a _DbProvider_ to operate on the database.
+![Database Diagram](https://github.com/ewconnell/Netlib/blob/master/documents/DatabaseDiagram.png)
+
 
 ### Database Providers
 
