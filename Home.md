@@ -555,15 +555,19 @@ The Database element has two modes of operation: streamed or cached output.
 ### Streamed Output
 If Database.streamOutput is set to true (default is false), then each batch of data is:
 * drawn from the database
-* decoded and data type converted in parallel on the host
+* decoded and type converted in parallel on the host
 * transported across the PCI bus to the GPU
 * a DataView to the selected data is returned
 
 This uses the minimum amount of GPU memory, but requires each epoch to refetch, decode, and transport the same data over and over.
 
 ### Cached Output
-The default Database output mode is cached. If sufficient GPU memory is available, the entire database is decoded, data type converted, and transported across the PCI bus to the GPU(s) only once.
+The default Database output mode is cached. If sufficient GPU memory is available, the entire database is decoded, type converted, and transported across the PCI bus to the GPU(s) only once.
 All subsequent data selections return a read only sub view of the data in memory. This is effectively returning a read only pointer with zero computational overhead. If memory is available, this mode is much faster.
+
+### Output Data Type
+The _Database.dataType_ property can be set to specify the output sample type. The default is _real32F_
+Specifying _real16F_ will reduce all of the buffer sizes in half, if the extra precision is not needed.
 
 ***
 ### Database Providers
