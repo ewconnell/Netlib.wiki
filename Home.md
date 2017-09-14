@@ -669,13 +669,13 @@ A stream event implements the _StreamEvent_ protocol and is used to synchronize 
 ### Computable
 A computable represents a high level operation provided by a service API, which might involve a significant number of function calls to setup and execute. They are used to encapsulate function groups like those found in cuDNN. The _CudaComputeService_ exposes computables for most of the cuDNN operations. Currently implemented computables:
 * Activation
-* BatchNormalize
 * Convolution
 * Dropout
 * FullyConnected
 * LrnCrossChannel
 * Pooling
 * Softmax
+* BatchNormalize (needs testing)
 
 ### Compatibility Considerations
 The current design anticipated that the underlying parallel API would either be synchronous (CPU), or an asynchronous stream oriented API like Cuda, OpenCL, or Metal.
