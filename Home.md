@@ -115,25 +115,27 @@ Test system:
 * NVIDIA Pascal Titan Xp
 * 512gb m.2 SSD
 
-All three test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. 
+All of the test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. 
 SGD settings varied, but didn’t seem to have any impact on execution times.
 
 |            | Peak GPU utilization | Mean training time |
 | ---------- |:--------------------:| :-----------------:|
 | Caffe2     | 45%                  |           31.3 sec |
+| CNTK 2.2   | 62%                  |           31.4 sec |
 | TensorFlow | 68%                  |           31.2 sec |
 | Netlib     | 92%                  |            7.5 sec |
 
 Times vary slightly from run to run, with Netlib times ranging from 7.2 - 8.0 seconds.
 
 ### Result Accuracy
-There is an inconsistency with training accuracy. I suspect it's related to variations in the SGD update method and needs to be investigated further.
+There is an inconsistency with training accuracy. I suspect it's related to a variation in the SGD update method and needs to be investigated further.
 
 |            | validation set accuracy |
 | ---------- |:-----------------------:|
 | Caffe1     | 94.8%                   |
 | Netlib     | 96.5%                   |
 | Caffe2     | 98.9%                   |
+| CNTK 2.2   | 98.9%                   |
 | TensorFlow | 98.9%                   |
 
 
