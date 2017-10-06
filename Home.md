@@ -18,24 +18,21 @@ Netlib, the Swift language, and tools have been developed concurrently. Several 
 The following are the Linux setup instructions.
 
 1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
-2) Install Cuda 8.0 (or 9.0) for Ubuntu 16.04
+2) Install [Cuda 9.0 for Ubuntu 16.04](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal)
 * First make sure your graphics card driver is up to date!
-* Then download and install
+* Then install
 ```sh
-sudo apt-get update
-sudo apt-get install wget -y --no-install-recommends
-wget "http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1604/x86_64/cuda-repo-ubuntu1604_8.0.61-1_amd64.deb"
-sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
+sudo dpkg -i cuda-repo-ubuntu1604-9-0-local_9.0.176-1_amd64.deb
 sudo apt-get update
 sudo apt-get install cuda
 ```
-3) Install cuDNN 7.0 (or 6.0)
+3) Install cuDNN 7.0
 * First visit the NVIDIA cuDNN [download](https://developer.nvidia.com/rdp/cudnn-download) site and register
-* Download "cuDNN v7.0 Library for Linux" for Cuda 8.0
+* Download "cuDNN v7.0 Library for Linux" for Cuda 9.0
 * Then install
 ```sh
-sudo tar -xzf cudnn-8.0-linux-x64-v7.tgz -C /usr/local
-rm cudnn-8.0-linux-x64-v7.tgz
+sudo tar -xzf cudnn-9.0-linux-x64-v7.tgz -C /usr/local
+rm cudnn-9.0-linux-x64-v7.tgz
 sudo ldconfig
 ```
 4) Install Netlib dependencies
