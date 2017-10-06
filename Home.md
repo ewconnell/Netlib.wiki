@@ -120,9 +120,9 @@ SGD settings varied, but didn’t seem to have any impact on execution times.
 | Caffe2     | 45%                  |           31.3 sec |
 | CNTK 2.2   | 62%                  |           31.4 sec |
 | TensorFlow | 68%                  |           31.2 sec |
-| Netlib     | 92%                  |            7.5 sec |
+| Netlib     | 92%                  |            7.4 sec |
 
-Times vary slightly from run to run, with Netlib times ranging from 7.2 - 8.0 seconds.
+Times vary slightly from run to run, with Netlib times ranging from 7.1 - 8.0 seconds.
 
 ### Result Accuracy
 There is an inconsistency with training accuracy. I suspect it's related to a variation in the SGD update method and needs to be investigated further.
