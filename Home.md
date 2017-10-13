@@ -282,7 +282,7 @@ Connections between elements can be:
   </items>
 </Function>
 ```
-Elements are evaluated as a whole for forward and backward passes in order of dependency. Each forward pass has a unique ID associated with the request to protect against multiple evaluation of the same element.
+Elements are evaluated as a whole for forward and backward passes in order of dependency. Each forward pass has a unique ID associated with the request to protect against multiple evaluation of the same element. During setup an exception will be thrown if a dependency cycle is detected.
 
 When an element is evaluated, all inputs are assured to be available and all outputs must be produced.
 
