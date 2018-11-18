@@ -119,7 +119,7 @@ SGD settings varied, but didn’t seem to have any impact on execution times.
 | ---------- |:--------------------:| :-----------------:|
 | Caffe2     | 45%                  |           31.3 sec |
 | CNTK 2.2   | 62%                  |           31.4 sec |
-| TensorFlow | 50%                  |           36.3 sec |
+| TensorFlow | 48%                  |           36.3 sec |
 | Netlib     | 92%                  |            7.4 sec |
 
 Times vary slightly from run to run, with Netlib times ranging from 7.1 - 8.0 seconds.
