@@ -17,8 +17,8 @@ Netlib, the Swift language, and tools have been developed concurrently. Several 
 # Installation
 The following are the Linux setup instructions.
 
-1) Install the [Swift 4.0 development tools](https://swift.org/download/#using-downloads)
-2) Install [Cuda 9.0 for Ubuntu 16.04](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal)
+1) Install the [Swift 4.2 development tools](https://swift.org/download/#using-downloads) The 11/16/18 master snapshot works. Other builds have compiler bugs.
+2) Install [Cuda 10.0 for Ubuntu 16.04](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal)
 * First make sure your graphics card driver is up to date!
 * Then install
 ```sh
@@ -26,28 +26,26 @@ sudo dpkg -i cuda-repo-ubuntu1604-9-0-local_9.0.176-1_amd64.deb
 sudo apt-get update
 sudo apt-get install cuda
 ```
-3) Install cuDNN 7.0
+3) Install cuDNN 7.4
 * First visit the NVIDIA cuDNN [download](https://developer.nvidia.com/rdp/cudnn-download) site and register
-* Download "cuDNN v7.0 Library for Linux" for Cuda 9.0
+* Download "cuDNN v7.4 Library for Linux" for Cuda 10.0
 * Then install
 ```sh
-sudo tar -xzf cudnn-9.0-linux-x64-v7.tgz -C /usr/local
-rm cudnn-9.0-linux-x64-v7.tgz
+sudo tar -xzf cudnn-10.0-linux-x64-v7.4.1.5.tgz -C /usr/local
+rm cudnn-10.0-linux-x64-v7.4.1.5.tgz
 sudo ldconfig
 ```
-4) Install Netlib dependencies
+4) Install Netlib dependencies and the libblocksruntime for some of the swift versions where it's missing
 ```sh
 sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
+sudo apt-get install libblocksruntime0
 ```
 5) Clone the repository
 ```sh
 git clone https://github.com/ewconnell/Netlib.git
 ```
 6) Optionally install the [CLion](https://www.jetbrains.com/clion/download) IDE with the Swift plugin. Netlib on Linux uses CMake to drive the Swift Package Manager build process. CLion makes it easy to edit/build/debug
-7) Optionally install SourceKit dependencies needed for CLion debugging
-```sh
-sudo apt-get install libblocksruntime0
-```
+
 7) Test the installation  
 The _trainXmlModel_ test program performs a training run and displays the results. The _diagnosticExample_ performs 5 training runs and displays the mean training time. The release builds are much faster!
 ```swift
@@ -115,14 +113,14 @@ Test system:
 All of the test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. 
 SGD settings varied, but didn’t seem to have any impact on execution times.
 
-|            | Peak GPU utilization | Mean training time |
-| ---------- |:--------------------:| :-----------------:|
-| Caffe2     | 45%                  |           31.3 sec |
-| CNTK 2.2   | 62%                  |           31.4 sec |
-| TensorFlow | 48%                  |           36.3 sec |
-| Netlib     | 92%                  |            7.4 sec |
+|            | Peak GPU utilization | Mean training time | GPU Memory |
+| ---------- |:--------------------:|:------------------:|:----------:|
+| Caffe2     | 45%                  |           31.3 sec |            |
+| CNTK 2.2   | 62%                  |           31.4 sec |            |
+| TensorFlow | 48%                  |           36.3 sec |   All 12GB |
+| Netlib     | 97%                  |            7.4 sec |      640MB |
 
-Times vary slightly from run to run, with Netlib times ranging from 7.1 - 8.0 seconds.
+Times vary slightly from run to run. Netlib times range from 6.9 - 8.0 seconds.
 
 ### Result Accuracy
 There is an inconsistency with training accuracy. I suspect it's related to a variation in the SGD update method and needs to be investigated further.
