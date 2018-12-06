@@ -101,7 +101,7 @@ Image and video applications have large feature vectors, but I believe there are
 
 A new driver model will be crucial for the future, because too much time is wastefully being spent repeatedly encoding the same instructions per inference/training iteration. Apple's Metal driver model appears to be a display list type of approach, where the app encodes instructions once and then repeatedly executes them as a batch operation. This will have a tremendous efficiency impact and hopefully will be supported by NVIDIA in the near future.
 
-Below is a performance comparison for MNIST training, with Netlib showing a 4X performance advantage.
+Below is a performance comparison for MNIST training, with Netlib showing a 4X to 13X performance advantage.
 
 Test system:
 * Ubuntu 16.04
@@ -110,14 +110,14 @@ Test system:
 * NVIDIA Pascal Titan Xp
 * 512gb m.2 SSD
 
-All of the test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. 
-SGD settings varied, but didn’t seem to have any impact on execution times.
+All of the test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. SGD properties varied, but didn’t seem to have any impact on execution times.
 
 |            | Peak GPU utilization | Mean training time | GPU Memory |
 | ---------- |:--------------------:|:------------------:|:----------:|
 | Caffe2     | 45%                  |           31.3 sec |            |
 | CNTK 2.2   | 62%                  |           31.4 sec |            |
 | TensorFlow | 48%                  |           36.3 sec |   All 12GB |
+| Keras/TF   | 6%                   |           99.8 sec |   All 12GB |
 | Netlib     | 97%                  |            7.4 sec |      640MB |
 
 Times vary slightly from run to run. Netlib times range from 6.9 - 8.0 seconds.
@@ -132,6 +132,7 @@ There is an inconsistency with training accuracy. I suspect it's related to a va
 | Caffe2     | 98.9%                   |
 | CNTK 2.2   | 98.9%                   |
 | TensorFlow | 98.9%                   |
+| Keras/TF   | 98.9%                   |
 
 
 ***
