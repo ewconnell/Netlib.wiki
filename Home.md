@@ -117,7 +117,7 @@ All of the test cases are evaluating the same model architecture. Training itera
 | Caffe2     | 45%                  |           31.3 sec |            |
 | CNTK 2.2   | 62%                  |           31.4 sec |            |
 | TensorFlow | 48%                  |           36.3 sec |   All 12GB |
-| Keras/TF   | 6%                   |           99.8 sec |   All 12GB |
+| Keras/TF   | 19%                  |          100.5 sec |   All 12GB |
 | Netlib     | 97%                  |            7.4 sec |      640MB |
 
 Times vary slightly from run to run. Netlib times range from 6.9 - 8.0 seconds.
