@@ -112,7 +112,7 @@ Test system:
 
 All of the test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. SGD properties varied, but didn’t seem to have any impact on execution times.
 
-|            | Peak GPU utilization | Mean training time | GPU Memory |
+| Framework  | Peak GPU utilization | Mean training time | GPU Memory |
 | ---------- |:--------------------:|:------------------:|:----------:|
 | Caffe2     | 45%                  |           31.3 sec |            |
 | CNTK 2.2   | 62%                  |           31.4 sec |            |
