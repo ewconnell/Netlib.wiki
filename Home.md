@@ -17,7 +17,7 @@ Netlib, the Swift language, and tools have been developed concurrently. Several 
 # Installation
 The following are the Linux setup instructions.
 
-1) Install the [Swift 4.2 development tools](https://swift.org/download/#using-downloads) The 11/16/18 master snapshot works. Other builds have compiler bugs.
+1) Install the latest [Swift 5.0 development tools](https://swift.org/download/#using-downloads) The 1/13/19 master snapshot works. Some other builds have compiler bugs.
 2) Install [Cuda 10.0 for Ubuntu 16.04](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1604&target_type=deblocal)
 * First make sure your graphics card driver is up to date!
 * Then install
