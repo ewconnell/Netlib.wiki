@@ -22,7 +22,7 @@ The following are the Linux setup instructions.
 * First make sure your graphics card driver is up to date!
 * Then install
 ```sh
-sudo dpkg -i cuda-repo-ubuntu1604-9-0-local_9.0.176-1_amd64.deb
+sudo dpkg -i cuda-repo-ubuntu1604-10-0-local-10.0.130-410.48_1.0-1_amd64.deb
 sudo apt-get update
 sudo apt-get install cuda
 ```
@@ -35,10 +35,9 @@ sudo tar -xzf cudnn-10.0-linux-x64-v7.4.1.5.tgz -C /usr/local
 rm cudnn-10.0-linux-x64-v7.4.1.5.tgz
 sudo ldconfig
 ```
-4) Install Netlib dependencies and the libblocksruntime for some of the swift versions where it's missing
+4) Install Netlib dependencies
 ```sh
-sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev
-sudo apt-get install libblocksruntime0
+sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev libblocksruntime0
 ```
 5) Clone the repository
 ```sh
