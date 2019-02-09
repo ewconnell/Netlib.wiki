@@ -116,12 +116,12 @@ All of the test cases are evaluating the same model architecture.
 * validation pass/epoch: 1
 * validation test batch size: 1000
 
-| Framework | Peak GPU utilization | Mean training time | GPU Memory | Slower |
-| --------- |:--------------------:|:------------------:|:----------:|:------:|
-| Swift4TF  | 15%                  |           86.2 sec |        8GB |13.7x   |
-| KerasTF   | 23%                  |           56.3 sec |   All 12GB |8.9x    |
-| Caffe2    | 45%                  |           31.5 sec |            |5.0x    |
-| Netlib    | 97%                  |            6.3 sec |      640MB |        |
+| Framework | Avg GPU utilization | Mean training time | GPU Memory | Slower |
+| --------- |:-------------------:|:------------------:|:----------:|:------:|
+| Swift4TF  | 15%                 |           86.2 sec |        8GB |13.7x   |
+| KerasTF   | 23%                 |           56.3 sec |   All 12GB |8.9x    |
+| Caffe2    | 45%                 |           31.5 sec |            |5.0x    |
+| Netlib    | 97%                 |            6.3 sec |      640MB |        |
 
 Times vary slightly from run to run. Netlib times range from 5.9 - 6.8 seconds.
 
