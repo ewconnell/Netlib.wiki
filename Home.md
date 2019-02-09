@@ -107,17 +107,23 @@ Test system:
 * NVIDIA Pascal Titan Xp
 * 512gb m.2 SSD
 
-All of the test cases are evaluating the same model architecture. Training iterations: 10,000, test interval: 500. SGD properties varied, but didn’t seem to have any impact on execution times.
+All of the test cases are evaluating the same model architecture.
+* training samples: 60,000
+* validation test samples: 10,000
+* epochs: 10
+* training iterations/epoch: 1000
+* training batch size: 60
+* validation pass/epoch: 1
+* validation test batch size: 1000
 
-| Framework  | Peak GPU utilization | Mean training time | GPU Memory |
-| ---------- |:--------------------:|:------------------:|:----------:|
-| Caffe2     | 45%                  |           31.3 sec |            |
-| CNTK 2.2   | 62%                  |           31.4 sec |            |
-| TensorFlow | 48%                  |           36.3 sec |   All 12GB |
-| Keras/TF   | 19%                  |          100.5 sec |   All 12GB |
-| Netlib     | 97%                  |            7.3 sec |      640MB |
+| Framework | Peak GPU utilization | Mean training time | GPU Memory | Slower |
+| --------- |:--------------------:|:------------------:|:----------:|:------:|
+| Swift4TF  | 15%                  |           86.2 sec |        8GB |13.7x   |
+| KerasTF   | 23%                  |           56.3 sec |   All 12GB |8.9x    |
+| Caffe2    | 45%                  |           31.5 sec |            |5.0x    |
+| Netlib    | 97%                  |            6.3 sec |      640MB |        |
 
-Times vary slightly from run to run. Netlib times range from 6.9 - 8.0 seconds.
+Times vary slightly from run to run. Netlib times range from 5.9 - 6.8 seconds.
 
 ### Result Accuracy
 There is an inconsistency with training accuracy. I suspect it's related to a variation in the SGD update method and needs to be investigated further.
