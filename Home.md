@@ -37,7 +37,7 @@ sudo ldconfig
 ```
 4) Install Netlib dependencies
 ```sh
-sudo apt-get install libzip-dev libpng-dev libjpeg-dev liblmdb-dev libblocksruntime0
+sudo apt-get install git libzip-dev libpng-dev libjpeg-dev liblmdb-dev libblocksruntime0 curl
 ```
 5) Clone the repository
 ```sh
