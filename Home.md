@@ -98,7 +98,7 @@ Netlib, Caffe2, and TensorFlow all use NVIDIA Cuda and cuDNN to schedule work on
 
 Image and video applications have large feature vectors, but I believe there are also a vast number of applications that have relatively small feature vectors. In any case a more efficient framework will have lower host requirements and lower power consumption.  This will become increasingly important as faster GPUs emerge. A more efficient framework will lessen the need to upgrade the host to keep pace.
 
-Below is a performance comparison for MNIST training, with Netlib showing a 4X to 13X performance advantage.
+Below is a performance comparison for MNIST training, with Netlib showing a 5X to 14X performance advantage.
 
 Test system:
 * Ubuntu 16.04
